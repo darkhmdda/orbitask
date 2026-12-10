@@ -63,9 +63,7 @@ class AttachmentOpener {
     }
 
     final temp = await getTemporaryDirectory();
-    return Directory(
-      '${temp.path}${Platform.pathSeparator}orbitask_downloads',
-    );
+    return Directory('${temp.path}${Platform.pathSeparator}orbitask_downloads');
   }
 
   static Future<Directory> _linuxDownloadDirectory() async {

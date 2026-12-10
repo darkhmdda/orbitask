@@ -1,10 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthService {
-  AuthService(
-    this._client, {
-    this.emailRedirectTo,
-  });
+  AuthService(this._client, {this.emailRedirectTo});
 
   final SupabaseClient? _client;
   final String? emailRedirectTo;
@@ -54,9 +51,7 @@ class AuthService {
 
   Future<UserResponse> updatePassword(String password) async {
     final client = _requireClient();
-    return client.auth.updateUser(
-      UserAttributes(password: password),
-    );
+    return client.auth.updateUser(UserAttributes(password: password));
   }
 
   Future<UserResponse> changePassword({
@@ -77,9 +72,7 @@ class AuthService {
       password: currentPassword,
     );
 
-    return client.auth.updateUser(
-      UserAttributes(password: newPassword),
-    );
+    return client.auth.updateUser(UserAttributes(password: newPassword));
   }
 
   Future<void> signOut() async {

@@ -34,16 +34,11 @@ class CloudUploadResult {
 
 /// Resultado de una subida rápida ([CloudSyncService.pushLocalChanges]).
 class CloudPushResult {
-  const CloudPushResult({
-    required this.uploaded,
-    required this.needsFullSync,
-  });
+  const CloudPushResult({required this.uploaded, required this.needsFullSync});
 
   /// La subida rápida no puede hacerlo sola (primera sincronización, cambios
   /// en adjuntos...): hay que lanzar una sincronización completa.
-  const CloudPushResult.fullSyncRequired()
-      : uploaded = 0,
-        needsFullSync = true;
+  const CloudPushResult.fullSyncRequired() : uploaded = 0, needsFullSync = true;
 
   final int uploaded;
   final bool needsFullSync;
@@ -93,17 +88,9 @@ class CloudSyncService {
     required SupabaseClient? client,
     required TodoRepository repository,
     required LocalDatabase database,
-  }) : this._internal(
-          client,
-          repository,
-          database,
-        );
+  }) : this._internal(client, repository, database);
 
-  CloudSyncService._internal(
-    this._client,
-    this._repository,
-    this._database,
-  );
+  CloudSyncService._internal(this._client, this._repository, this._database);
 
   final SupabaseClient? _client;
   final TodoRepository _repository;
@@ -251,9 +238,7 @@ class CloudSyncService {
     _applyLocalDeletionJournal();
     final exists = _localUpdatedAt(key, id) != null;
 
-    return exists
-        ? RemoteChangeOutcome.unchanged
-        : RemoteChangeOutcome.applied;
+    return exists ? RemoteChangeOutcome.unchanged : RemoteChangeOutcome.applied;
   }
 
   int? _localUpdatedAt(String key, String? id) {
@@ -282,14 +267,22 @@ class CloudSyncService {
         .from('task_lists')
         .select()
         .eq('user_id', user.id);
-    final remoteTasks =
-        await client.from('tasks').select().eq('user_id', user.id);
-    final remoteSubtasks =
-        await client.from('subtasks').select().eq('user_id', user.id);
-    final remoteReminders =
-        await client.from('reminders').select().eq('user_id', user.id);
-    final remoteAttachments =
-        await client.from('task_attachments').select().eq('user_id', user.id);
+    final remoteTasks = await client
+        .from('tasks')
+        .select()
+        .eq('user_id', user.id);
+    final remoteSubtasks = await client
+        .from('subtasks')
+        .select()
+        .eq('user_id', user.id);
+    final remoteReminders = await client
+        .from('reminders')
+        .select()
+        .eq('user_id', user.id);
+    final remoteAttachments = await client
+        .from('task_attachments')
+        .select()
+        .eq('user_id', user.id);
 
     final remoteVersions = RemoteVersions.fromRows(
       lists: remoteLists,
@@ -313,10 +306,7 @@ class CloudSyncService {
     await _uploadDeletionJournal(client, user.id);
     await _applyDeletionJournalToCloud(client, user.id);
 
-    final cleanedDeletions = await _cleanupOldDeletionJournal(
-      client,
-      user.id,
-    );
+    final cleanedDeletions = await _cleanupOldDeletionJournal(client, user.id);
 
     _database.setSetting(pushWatermarkKey, snapshotAt.toString());
     _database.setSetting(
@@ -355,12 +345,21 @@ class CloudSyncService {
     // A stale child can survive on another device/browser after a task
     // deletion tombstone is merged and would otherwise violate Supabase FKs.
     final taskIds = tasks.map((task) => task.id).toSet();
-    final validSubtasks =
-        keepChildrenOfExistingTasks(subtasks, taskIds, (item) => item.taskId);
-    final validReminders =
-        keepChildrenOfExistingTasks(reminders, taskIds, (item) => item.taskId);
-    final validAttachments =
-        keepChildrenOfExistingTasks(attachments, taskIds, (item) => item.taskId);
+    final validSubtasks = keepChildrenOfExistingTasks(
+      subtasks,
+      taskIds,
+      (item) => item.taskId,
+    );
+    final validReminders = keepChildrenOfExistingTasks(
+      reminders,
+      taskIds,
+      (item) => item.taskId,
+    );
+    final validAttachments = keepChildrenOfExistingTasks(
+      attachments,
+      taskIds,
+      (item) => item.taskId,
+    );
 
     // Con las versiones remotas de esta sincronización solo se suben las filas
     // que no existen en Supabase o son más recientes que su copia remota. El
@@ -369,47 +368,47 @@ class CloudSyncService {
     final listsToUpload = versions == null
         ? lists
         : lists
-            .where(
-              (item) => versions.needsUpload(
-                RemoteVersions.tableLists,
-                item.id,
-                item.updatedAt,
-              ),
-            )
-            .toList(growable: false);
+              .where(
+                (item) => versions.needsUpload(
+                  RemoteVersions.tableLists,
+                  item.id,
+                  item.updatedAt,
+                ),
+              )
+              .toList(growable: false);
     final tasksToUpload = versions == null
         ? tasks
         : tasks
-            .where(
-              (item) => versions.needsUpload(
-                RemoteVersions.tableTasks,
-                item.id,
-                item.updatedAt,
-              ),
-            )
-            .toList(growable: false);
+              .where(
+                (item) => versions.needsUpload(
+                  RemoteVersions.tableTasks,
+                  item.id,
+                  item.updatedAt,
+                ),
+              )
+              .toList(growable: false);
     final subtasksToUpload = versions == null
         ? validSubtasks
         : validSubtasks
-            .where(
-              (item) => versions.needsUpload(
-                RemoteVersions.tableSubtasks,
-                item.id,
-                item.updatedAt,
-              ),
-            )
-            .toList(growable: false);
+              .where(
+                (item) => versions.needsUpload(
+                  RemoteVersions.tableSubtasks,
+                  item.id,
+                  item.updatedAt,
+                ),
+              )
+              .toList(growable: false);
     final remindersToUpload = versions == null
         ? validReminders
         : validReminders
-            .where(
-              (item) => versions.needsUpload(
-                RemoteVersions.tableReminders,
-                item.id,
-                item.updatedAt,
-              ),
-            )
-            .toList(growable: false);
+              .where(
+                (item) => versions.needsUpload(
+                  RemoteVersions.tableReminders,
+                  item.id,
+                  item.updatedAt,
+                ),
+              )
+              .toList(growable: false);
 
     await _upsertRows(
       client,
@@ -442,17 +441,18 @@ class CloudSyncService {
           RegExp(r'[^A-Za-z0-9._-]+'),
           '_',
         );
-        final path =
-            '$userId/${attachment.taskId}/${attachment.id}_$safeName';
+        final path = '$userId/${attachment.taskId}/${attachment.id}_$safeName';
 
-        await client.storage.from('task-attachments').uploadBinary(
-          path,
-          attachment.data,
-          fileOptions: FileOptions(
-            upsert: true,
-            contentType: attachment.mimeType,
-          ),
-        );
+        await client.storage
+            .from('task-attachments')
+            .uploadBinary(
+              path,
+              attachment.data,
+              fileOptions: FileOptions(
+                upsert: true,
+                contentType: attachment.mimeType,
+              ),
+            );
 
         rows.add(<String, dynamic>{
           'user_id': userId,
@@ -468,10 +468,9 @@ class CloudSyncService {
       }
 
       if (rows.isNotEmpty) {
-        await client.from('task_attachments').upsert(
-          rows,
-          onConflict: 'user_id,id',
-        );
+        await client
+            .from('task_attachments')
+            .upsert(rows, onConflict: 'user_id,id');
       }
     }
 
@@ -507,17 +506,14 @@ class CloudSyncService {
         int.tryParse(_database.getSetting('theme_updated_at') ?? '') ?? 0;
     if (updatedAt == 0) return;
 
-    await client.from('user_preferences').upsert(
-      <String, dynamic>{
-        'user_id': user.id,
-        'theme_id': localThemeId,
-        'updated_at': DateTime.fromMillisecondsSinceEpoch(
-          updatedAt,
-          isUtc: true,
-        ).toIso8601String(),
-      },
-      onConflict: 'user_id',
-    );
+    await client.from('user_preferences').upsert(<String, dynamic>{
+      'user_id': user.id,
+      'theme_id': localThemeId,
+      'updated_at': DateTime.fromMillisecondsSinceEpoch(
+        updatedAt,
+        isUtc: true,
+      ).toIso8601String(),
+    }, onConflict: 'user_id');
   }
 
   /// Aplica un cambio de tema que llegó por Realtime. Devuelve el tema nuevo
@@ -564,7 +560,9 @@ class CloudSyncService {
     final user = _requireUser(client);
 
     final ownerId = _database.getSetting('cloud_account_id');
-    final watermark = int.tryParse(_database.getSetting(pushWatermarkKey) ?? '');
+    final watermark = int.tryParse(
+      _database.getSetting(pushWatermarkKey) ?? '',
+    );
     if (ownerId == null || ownerId.isEmpty || watermark == null) {
       return const CloudPushResult.fullSyncRequired();
     }
@@ -623,16 +621,16 @@ class CloudSyncService {
     );
 
     return CloudPushResult(
-      uploaded: lists.length +
-          tasks.length +
-          subtasks.length +
-          reminders.length,
+      uploaded:
+          lists.length + tasks.length + subtasks.length + reminders.length,
       needsFullSync: false,
     );
   }
 
   bool _hasAttachmentChangesSince(int watermark) {
-    return _database.readCollection('task_attachments').any(
+    return _database
+        .readCollection('task_attachments')
+        .any(
           (item) => ((item['updated_at'] as num?)?.toInt() ?? 0) > watermark,
         );
   }
@@ -646,87 +644,97 @@ class CloudSyncService {
     required List<Reminder> reminders,
   }) async {
     if (lists.isNotEmpty) {
-      await client.from('task_lists').upsert(
-        lists
-            .map(
-              (list) => <String, dynamic>{
-                'user_id': userId,
-                'id': list.id,
-                'name': list.name,
-                'icon': list.icon,
-                'is_system': list.isSystem,
-                'created_at': _iso(list.createdAt),
-                'updated_at': _iso(list.updatedAt),
-              },
-            )
-            .toList(growable: false),
-        onConflict: 'user_id,id',
-      );
+      await client
+          .from('task_lists')
+          .upsert(
+            lists
+                .map(
+                  (list) => <String, dynamic>{
+                    'user_id': userId,
+                    'id': list.id,
+                    'name': list.name,
+                    'icon': list.icon,
+                    'is_system': list.isSystem,
+                    'created_at': _iso(list.createdAt),
+                    'updated_at': _iso(list.updatedAt),
+                  },
+                )
+                .toList(growable: false),
+            onConflict: 'user_id,id',
+          );
     }
 
     if (tasks.isNotEmpty) {
-      await client.from('tasks').upsert(
-        tasks
-            .map(
-              (task) => <String, dynamic>{
-                'user_id': userId,
-                'id': task.id,
-                'title': task.title,
-                'description': task.description,
-                'priority': task.priority.index,
-                'due_date':
-                    task.dueDate == null ? null : _iso(task.dueDate!),
-                'completed': task.completed,
-                'list_id': task.listId,
-                'trashed_at':
-                    task.trashedAt == null ? null : _iso(task.trashedAt!),
-                'created_at': _iso(task.createdAt),
-                'updated_at': _iso(task.updatedAt),
-              },
-            )
-            .toList(growable: false),
-        onConflict: 'user_id,id',
-      );
+      await client
+          .from('tasks')
+          .upsert(
+            tasks
+                .map(
+                  (task) => <String, dynamic>{
+                    'user_id': userId,
+                    'id': task.id,
+                    'title': task.title,
+                    'description': task.description,
+                    'priority': task.priority.index,
+                    'due_date': task.dueDate == null
+                        ? null
+                        : _iso(task.dueDate!),
+                    'completed': task.completed,
+                    'list_id': task.listId,
+                    'trashed_at': task.trashedAt == null
+                        ? null
+                        : _iso(task.trashedAt!),
+                    'created_at': _iso(task.createdAt),
+                    'updated_at': _iso(task.updatedAt),
+                  },
+                )
+                .toList(growable: false),
+            onConflict: 'user_id,id',
+          );
     }
 
     if (subtasks.isNotEmpty) {
-      await client.from('subtasks').upsert(
-        subtasks
-            .map(
-              (subtask) => <String, dynamic>{
-                'user_id': userId,
-                'id': subtask.id,
-                'task_id': subtask.taskId,
-                'title': subtask.title,
-                'completed': subtask.completed,
-                'position': subtask.position,
-                'created_at': _iso(subtask.createdAt),
-                'updated_at': _iso(subtask.updatedAt),
-              },
-            )
-            .toList(growable: false),
-        onConflict: 'user_id,id',
-      );
+      await client
+          .from('subtasks')
+          .upsert(
+            subtasks
+                .map(
+                  (subtask) => <String, dynamic>{
+                    'user_id': userId,
+                    'id': subtask.id,
+                    'task_id': subtask.taskId,
+                    'title': subtask.title,
+                    'completed': subtask.completed,
+                    'position': subtask.position,
+                    'created_at': _iso(subtask.createdAt),
+                    'updated_at': _iso(subtask.updatedAt),
+                  },
+                )
+                .toList(growable: false),
+            onConflict: 'user_id,id',
+          );
     }
 
     if (reminders.isNotEmpty) {
-      await client.from('reminders').upsert(
-        reminders
-            .map(
-              (reminder) => <String, dynamic>{
-                'user_id': userId,
-                'id': reminder.id,
-                'task_id': reminder.taskId,
-                'scheduled_at': _iso(reminder.scheduledAt),
-                'offset_minutes': reminder.offsetMinutes,
-                'enabled': reminder.enabled,
-                'created_at': _iso(reminder.createdAt),
-                'updated_at': _iso(reminder.updatedAt),
-              },
-            )
-            .toList(growable: false),
-        onConflict: 'user_id,id',
-      );
+      await client
+          .from('reminders')
+          .upsert(
+            reminders
+                .map(
+                  (reminder) => <String, dynamic>{
+                    'user_id': userId,
+                    'id': reminder.id,
+                    'task_id': reminder.taskId,
+                    'scheduled_at': _iso(reminder.scheduledAt),
+                    'offset_minutes': reminder.offsetMinutes,
+                    'enabled': reminder.enabled,
+                    'created_at': _iso(reminder.createdAt),
+                    'updated_at': _iso(reminder.updatedAt),
+                  },
+                )
+                .toList(growable: false),
+            onConflict: 'user_id,id',
+          );
     }
   }
 
@@ -740,14 +748,11 @@ class CloudSyncService {
         .eq('user_id', userId)
         .limit(1);
 
-    final remote =
-        remotePreferences.isEmpty ? null : remotePreferences.first;
+    final remote = remotePreferences.isEmpty ? null : remotePreferences.first;
 
     var localThemeId = _database.getSetting('theme_id') ?? 'emilia';
-    var localUpdatedAt = int.tryParse(
-          _database.getSetting('theme_updated_at') ?? '',
-        ) ??
-        0;
+    var localUpdatedAt =
+        int.tryParse(_database.getSetting('theme_updated_at') ?? '') ?? 0;
 
     var remoteUpdatedAt = 0;
     if (remote != null) {
@@ -768,17 +773,14 @@ class CloudSyncService {
     }
 
     if (remote == null || localUpdatedAt > remoteUpdatedAt) {
-      await client.from('user_preferences').upsert(
-        <String, dynamic>{
-          'user_id': userId,
-          'theme_id': localThemeId,
-          'updated_at': DateTime.fromMillisecondsSinceEpoch(
-            localUpdatedAt,
-            isUtc: true,
-          ).toIso8601String(),
-        },
-        onConflict: 'user_id',
-      );
+      await client.from('user_preferences').upsert(<String, dynamic>{
+        'user_id': userId,
+        'theme_id': localThemeId,
+        'updated_at': DateTime.fromMillisecondsSinceEpoch(
+          localUpdatedAt,
+          isUtc: true,
+        ).toIso8601String(),
+      }, onConflict: 'user_id');
     }
 
     return localThemeId;
@@ -949,8 +951,9 @@ class CloudSyncService {
   void _applyLocalDeletionJournal() {
     final rows = _database.readCollection('sync_deletions')
       ..sort(
-        (a, b) => ((a['deleted_at'] as num?)?.toInt() ?? 0)
-            .compareTo((b['deleted_at'] as num?)?.toInt() ?? 0),
+        (a, b) => ((a['deleted_at'] as num?)?.toInt() ?? 0).compareTo(
+          (b['deleted_at'] as num?)?.toInt() ?? 0,
+        ),
       );
 
     for (final row in rows) {
@@ -975,7 +978,8 @@ class CloudSyncService {
           if (id == 'inbox') break;
           final lists = _database.readCollection('task_lists');
           final listIndex = lists.indexWhere((item) => item['id'] == id);
-          final canDelete = listIndex == -1 ||
+          final canDelete =
+              listIndex == -1 ||
               ((lists[listIndex]['updated_at'] as num?)?.toInt() ?? 0) <=
                   deletedAt;
           if (canDelete) {
@@ -1015,22 +1019,24 @@ class CloudSyncService {
         .toList();
     if (rows.isEmpty) return;
 
-    await client.from('sync_deletions').upsert(
-      rows
-          .map(
-            (row) => <String, dynamic>{
-              'user_id': userId,
-              'entity_type': row['entity_type'] as String,
-              'entity_id': row['entity_id'] as String,
-              'deleted_at': DateTime.fromMillisecondsSinceEpoch(
-                (row['deleted_at'] as num).toInt(),
-                isUtc: true,
-              ).toIso8601String(),
-            },
-          )
-          .toList(growable: false),
-      onConflict: 'user_id,entity_type,entity_id',
-    );
+    await client
+        .from('sync_deletions')
+        .upsert(
+          rows
+              .map(
+                (row) => <String, dynamic>{
+                  'user_id': userId,
+                  'entity_type': row['entity_type'] as String,
+                  'entity_id': row['entity_id'] as String,
+                  'deleted_at': DateTime.fromMillisecondsSinceEpoch(
+                    (row['deleted_at'] as num).toInt(),
+                    isUtc: true,
+                  ).toIso8601String(),
+                },
+              )
+              .toList(growable: false),
+          onConflict: 'user_id,entity_type,entity_id',
+        );
   }
 
   Future<void> _applyDeletionJournalToCloud(
@@ -1038,14 +1044,16 @@ class CloudSyncService {
     String userId, {
     int since = -1,
   }) async {
-    final rows = _database
-        .readCollection('sync_deletions')
-        .where((row) => ((row['deleted_at'] as num?)?.toInt() ?? 0) > since)
-        .toList()
-      ..sort(
-        (a, b) => ((a['deleted_at'] as num?)?.toInt() ?? 0)
-            .compareTo((b['deleted_at'] as num?)?.toInt() ?? 0),
-      );
+    final rows =
+        _database
+            .readCollection('sync_deletions')
+            .where((row) => ((row['deleted_at'] as num?)?.toInt() ?? 0) > since)
+            .toList()
+          ..sort(
+            (a, b) => ((a['deleted_at'] as num?)?.toInt() ?? 0).compareTo(
+              (b['deleted_at'] as num?)?.toInt() ?? 0,
+            ),
+          );
 
     for (final row in rows) {
       final type = row['entity_type'] as String;
@@ -1056,12 +1064,7 @@ class CloudSyncService {
       ).toIso8601String();
 
       if (type == 'attachment') {
-        await _deleteAttachmentCloudIfNotNewer(
-          client,
-          userId,
-          id,
-          deletedAt,
-        );
+        await _deleteAttachmentCloudIfNotNewer(client, userId, id, deletedAt);
         continue;
       }
 
@@ -1075,13 +1078,7 @@ class CloudSyncService {
 
       if (table == null || (type == 'task_list' && id == 'inbox')) continue;
 
-      await _deleteCloudIfNotNewer(
-        client,
-        table,
-        userId,
-        id,
-        deletedAt,
-      );
+      await _deleteCloudIfNotNewer(client, table, userId, id, deletedAt);
     }
   }
 
@@ -1090,8 +1087,7 @@ class CloudSyncService {
     String userId,
   ) async {
     final now = DateTime.now().toUtc();
-    final lastCleanupRaw =
-        _database.getSetting('last_tombstone_cleanup_at');
+    final lastCleanupRaw = _database.getSetting('last_tombstone_cleanup_at');
     final lastCleanup = lastCleanupRaw == null
         ? null
         : DateTime.tryParse(lastCleanupRaw)?.toUtc();
@@ -1108,8 +1104,7 @@ class CloudSyncService {
     final rows = _database.readCollection('sync_deletions');
     final localCount = rows
         .where(
-          (row) =>
-              ((row['deleted_at'] as num?)?.toInt() ?? 0) < cutoffMillis,
+          (row) => ((row['deleted_at'] as num?)?.toInt() ?? 0) < cutoffMillis,
         )
         .length;
 
@@ -1124,10 +1119,7 @@ class CloudSyncService {
     );
     _database.writeCollection('sync_deletions', rows);
 
-    _database.setSetting(
-      'last_tombstone_cleanup_at',
-      now.toIso8601String(),
-    );
+    _database.setSetting('last_tombstone_cleanup_at', now.toIso8601String());
 
     return localCount;
   }

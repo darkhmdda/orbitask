@@ -8,10 +8,7 @@ import '../models/task.dart';
 /// reprograma todos los avisos, y los de tareas borradas en otro dispositivo
 /// sí se cancelan.
 class ReminderPlan {
-  const ReminderPlan({
-    required this.toCancel,
-    required this.toSchedule,
-  });
+  const ReminderPlan({required this.toCancel, required this.toSchedule});
 
   /// Recordatorios antiguos de las tareas que cambiaron.
   final List<Reminder> toCancel;
@@ -45,7 +42,8 @@ class ReminderPlan {
       final remindersBefore = oldReminders[taskId] ?? const <Reminder>[];
       final remindersAfter = newReminders[taskId] ?? const <Reminder>[];
 
-      final taskChanged = before?.updatedAt != after?.updatedAt ||
+      final taskChanged =
+          before?.updatedAt != after?.updatedAt ||
           before?.completed != after?.completed ||
           before?.trashedAt != after?.trashedAt;
       final remindersChanged = !_sameReminders(remindersBefore, remindersAfter);
@@ -67,7 +65,9 @@ class ReminderPlan {
 
   static bool _sameReminders(List<Reminder> a, List<Reminder> b) {
     if (a.length != b.length) return false;
-    final updatedById = {for (final reminder in a) reminder.id: reminder.updatedAt};
+    final updatedById = {
+      for (final reminder in a) reminder.id: reminder.updatedAt,
+    };
     for (final reminder in b) {
       if (updatedById[reminder.id] != reminder.updatedAt) return false;
     }

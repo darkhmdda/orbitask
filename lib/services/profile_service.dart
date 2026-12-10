@@ -87,6 +87,7 @@ class ProfileService {
       rawUsername: rawUsername,
     );
   }
+
   Future<OrbitaskProfile> uploadAvatar({
     required Uint8List bytes,
     required String mimeType,
@@ -95,31 +96,28 @@ class ProfileService {
     final user = _requireUser(client);
 
     if (bytes.length > 3 * 1024 * 1024) {
-      throw const FormatException(
-        'La imagen supera el límite de 3 MB.',
-      );
+      throw const FormatException('La imagen supera el límite de 3 MB.');
     }
 
     if (!{'image/jpeg', 'image/png', 'image/webp'}.contains(mimeType)) {
-      throw const FormatException(
-        'Usa una imagen JPG, PNG o WEBP.',
-      );
+      throw const FormatException('Usa una imagen JPG, PNG o WEBP.');
     }
 
     final previousProfile = await loadCurrentProfile();
     final previousPath = previousProfile?.avatarPath;
-    final path =
-        '${user.id}/avatar_${DateTime.now().millisecondsSinceEpoch}';
+    final path = '${user.id}/avatar_${DateTime.now().millisecondsSinceEpoch}';
 
-    await client.storage.from(avatarBucket).uploadBinary(
-      path,
-      bytes,
-      fileOptions: FileOptions(
-        upsert: true,
-        contentType: mimeType,
-        cacheControl: '3600',
-      ),
-    );
+    await client.storage
+        .from(avatarBucket)
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(
+            upsert: true,
+            contentType: mimeType,
+            cacheControl: '3600',
+          ),
+        );
 
     await client
         .from('profiles')
@@ -136,11 +134,12 @@ class ProfileService {
     }
 
     final profile = await loadCurrentProfile();
-    return profile ?? OrbitaskProfile(
-      id: user.id,
-      avatarPath: path,
-      avatarUrl: client.storage.from(avatarBucket).getPublicUrl(path),
-    );
+    return profile ??
+        OrbitaskProfile(
+          id: user.id,
+          avatarPath: path,
+          avatarUrl: client.storage.from(avatarBucket).getPublicUrl(path),
+        );
   }
 
   Future<OrbitaskProfile> removeAvatar() async {
