@@ -8,7 +8,8 @@
 #       existente no es un error: la plataforma se añadirá a él.
 #
 #   release_draft.sh publish TAG PRERELEASE ARCHIVO...
-#       Si no hay release, crea un borrador con los archivos. Si hay un
+#       Si no hay release, crea un borrador con los archivos y, como notas,
+#       el contenido de release-notes/TAG.md (si existe). Si hay un
 #       borrador, le añade los archivos (sustituye los que tengan el mismo
 #       nombre). Si la release ya está publicada, falla sin tocar nada.
 #
@@ -64,8 +65,17 @@ case "$mode" in
       gh release upload "$tag" "$@" --repo "$repo" --clobber
       echo "Archivos añadidos al borrador $tag."
     else
-      flags=(--draft --target "$GITHUB_SHA" --title "Orbitask $tag"
-        --notes "Borrador creado por los workflows de release desde \`$GITHUB_REF_NAME\` ($GITHUB_SHA). Sustituye este texto por las notas de la versión.")
+      # Las notas salen de release-notes/<etiqueta>.md si existe en la rama
+      # compilada; si no, un texto que recuerda que hay que escribirlas.
+      notes_file="release-notes/$tag.md"
+      if [ -f "$notes_file" ]; then
+        flags=(--draft --target "$GITHUB_SHA" --title "Orbitask $tag" --notes-file "$notes_file")
+        echo "Notas tomadas de $notes_file."
+      else
+        flags=(--draft --target "$GITHUB_SHA" --title "Orbitask $tag"
+          --notes "Borrador creado por los workflows de release desde \`$GITHUB_REF_NAME\` ($GITHUB_SHA). No hay release-notes/$tag.md: sustituye este texto por las notas de la versión.")
+        echo "::warning::No existe $notes_file; el borrador lleva un texto provisional."
+      fi
       if [ "$prerelease" = "true" ]; then
         flags+=(--prerelease)
       fi

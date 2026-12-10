@@ -10,6 +10,7 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ### Interno
 
+- Los borradores de release salen con sus notas: `release_draft.sh` usa `release-notes/<etiqueta>.md` si existe en la rama compilada (si no, deja un texto provisional y avisa en el log). Publicar queda en un clic.
 - Nueva dependencia `fluentui_system_icons` (MIT). Todos los iconos se definen en `lib/core/app_icons.dart`, así que cambiar uno o la familia entera se hace en un solo archivo. `listIconData` acepta `filled` para la lista seleccionada. El icono de «Hoy» es un widget propio (`TodayIcon`): el calendario en blanco de Fluent con el número del día. Los cuatro iconos de los widgets de Android (completar, «+» y las flechas del calendario) son vectores convertidos de los SVG de Fluent. Tests nuevos en `test/app_icons_test.dart`.
 
 ## [1.1.0] - 2026-11-25
