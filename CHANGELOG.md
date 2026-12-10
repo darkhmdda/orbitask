@@ -4,6 +4,10 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ## [Sin publicar]
 
+## [1.2.0] - 2026-12-10
+
+Iconos nuevos en todas las plataformas. Probado en la versión de prueba v0.26-dev.
+
 ### Cambiado
 
 - Iconos nuevos en toda la app y en los widgets de Android: Orbitask pasa de Material Icons a **Fluent UI System Icons** (Microsoft). Lo seleccionado (Inicio, Hoy, Importantes, Completadas, Papelera, la lista abierta y la pestaña activa de Ajustes) usa el icono relleno y lo demás el de contorno, siempre con el color del tema. «Hoy» pasa a ser un calendario con la fecha del día.
