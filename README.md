@@ -127,6 +127,8 @@ Usa siempre la clave **publicable**. Nunca pongas una clave `service_role` dentr
 
 MIT. Consulta el archivo [LICENSE](LICENSE).
 
+Los iconos de la app y de los widgets de Android son de [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (Microsoft), con licencia MIT.
+
 ---
 
 <p align="center">

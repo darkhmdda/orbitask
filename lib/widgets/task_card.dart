@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/app_icons.dart';
 import '../core/list_icons.dart';
 import '../models/reminder.dart';
 import '../models/subtask.dart';
@@ -102,22 +103,22 @@ class TaskCard extends StatelessWidget {
                                 ),
                               if (dueLabel != null)
                                 _MetaChip(
-                                  icon: Icons.schedule_rounded,
+                                  icon: AppIcons.clock,
                                   label: dueLabel,
                                 ),
                               if (subtasks.isNotEmpty)
                                 _MetaChip(
-                                  icon: Icons.checklist_rounded,
+                                  icon: AppIcons.checklist,
                                   label: '$completedSubtasks/${subtasks.length}',
                                 ),
                               if (activeReminders.isNotEmpty)
                                 _MetaChip(
-                                  icon: Icons.notifications_active_rounded,
+                                  icon: AppIcons.notificationsActive,
                                   label: _reminderSummary(activeReminders),
                                 ),
                               if (task.completed)
                                 const _MetaChip(
-                                  icon: Icons.check_circle_rounded,
+                                  icon: AppIcons.completedFilled,
                                   label: 'Completada',
                                 ),
                             ],
@@ -137,7 +138,7 @@ class TaskCard extends StatelessWidget {
                     PopupMenuItem(
                       value: 'edit',
                       child: ListTile(
-                        leading: Icon(Icons.edit_outlined),
+                        leading: Icon(AppIcons.edit),
                         title: Text('Editar'),
                         contentPadding: EdgeInsets.zero,
                       ),
@@ -145,13 +146,13 @@ class TaskCard extends StatelessWidget {
                     PopupMenuItem(
                       value: 'delete',
                       child: ListTile(
-                        leading: Icon(Icons.delete_outline_rounded),
+                        leading: Icon(AppIcons.trash),
                         title: Text('Eliminar'),
                         contentPadding: EdgeInsets.zero,
                       ),
                     ),
                   ],
-                  icon: const Icon(Icons.more_horiz_rounded),
+                  icon: const Icon(AppIcons.more),
                 ),
               ],
             ),
@@ -308,10 +309,10 @@ class _PriorityChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, icon) = switch (priority) {
-      TaskPriority.high => ('Alta', Icons.keyboard_double_arrow_up_rounded),
-      TaskPriority.medium => ('Media', Icons.drag_handle_rounded),
-      TaskPriority.low => ('Baja', Icons.keyboard_arrow_down_rounded),
-      TaskPriority.none => ('Sin prioridad', Icons.remove_rounded),
+      TaskPriority.high => ('Alta', AppIcons.priorityHigh),
+      TaskPriority.medium => ('Media', AppIcons.priorityMedium),
+      TaskPriority.low => ('Baja', AppIcons.priorityLow),
+      TaskPriority.none => ('Sin prioridad', AppIcons.remove),
     };
 
     return _MetaChip(icon: icon, label: label);

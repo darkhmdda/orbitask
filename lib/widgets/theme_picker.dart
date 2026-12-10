@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/app_icons.dart';
 import '../core/theme/app_theme.dart';
 
 class ThemePicker extends StatelessWidget {
@@ -181,8 +182,8 @@ class _ThemePreviewCardState extends State<_ThemePreviewCard> {
                           children: [
                             Icon(
                               preset.light
-                                  ? Icons.light_mode_outlined
-                                  : Icons.dark_mode_outlined,
+                                  ? AppIcons.lightMode
+                                  : AppIcons.darkMode,
                               color: preset.muted,
                               size: 14,
                             ),
@@ -224,7 +225,7 @@ class _ThemePreviewCardState extends State<_ThemePreviewCard> {
                     ),
                     child: selected
                         ? Icon(
-                            Icons.check_rounded,
+                            AppIcons.check,
                             color: preset.chipSelectedText,
                             size: 16,
                           )
@@ -264,19 +265,19 @@ class _ThemePresetIcon extends StatelessWidget {
 
   IconData _linuxIconFor(String id) {
     return switch (id) {
-      'rimuru' => Icons.water_drop_rounded,
-      'emilia' => Icons.favorite_rounded,
-      'itsuki' => Icons.local_florist_rounded,
-      'rem' => Icons.ac_unit_rounded,
-      'veldora' => Icons.circle_rounded,
-      'luffy' => Icons.light_mode_rounded,
-      'senku' => Icons.science_rounded,
-      'marin' => Icons.favorite_rounded,
-      'gojo' => Icons.circle_rounded,
-      'deku' => Icons.bolt_rounded,
-      'eren' => Icons.air_rounded,
-      'zoro' => Icons.circle_rounded,
-      _ => Icons.palette_rounded,
+      'rimuru' => AppIcons.dropFilled,
+      'emilia' => AppIcons.heartFilled,
+      'itsuki' => AppIcons.leafFilled,
+      'rem' => AppIcons.snowflakeFilled,
+      'veldora' => AppIcons.circleFilled,
+      'luffy' => AppIcons.lightModeFilled,
+      'senku' => AppIcons.scienceFilled,
+      'marin' => AppIcons.heartFilled,
+      'gojo' => AppIcons.circleFilled,
+      'deku' => AppIcons.boltFilled,
+      'eren' => AppIcons.windFilled,
+      'zoro' => AppIcons.circleFilled,
+      _ => AppIcons.paletteFilled,
     };
   }
 }

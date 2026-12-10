@@ -145,6 +145,14 @@ Cómo funcionan:
 
 **Estado:** rediseñados en noviembre de 2026; todavía no figuran en ninguna release publicada.
 
+## Iconos
+
+Todos los iconos de la app son de **Fluent UI System Icons** (Microsoft, licencia MIT), a través del paquete `fluentui_system_icons`, y se definen en un solo archivo: `lib/core/app_icons.dart`. Cada icono es la versión de contorno; los que pueden ir seleccionados (menú lateral y barra inferior, listas, pestañas de Ajustes) tienen también su versión rellena (sufijo `Filled`), que se usa cuando están activos. El icono de «Hoy» es un widget propio, `TodayIcon` (`lib/widgets/today_icon.dart`): el calendario en blanco de Fluent con el número del día encima. El color siempre sale del tema. Para cambiar un icono, o la familia entera, basta con tocar ese archivo.
+
+Al compilar en release, Flutter recorta las fuentes de iconos y solo incluye los que se usan (de unos 4,6 MB a unos 20 KB).
+
+Los iconos de los widgets de Android (`res/drawable/ic_orbitask_widget_*.xml`) son vectores convertidos de los SVG de Fluent (versión rellena, que se lee mejor en tamaño pequeño), teñidos desde Kotlin con el color del tema.
+
 ## Temas
 
 Hay 14 temas, definidos en `lib/core/theme/app_theme.dart` solo como paletas de color. El tema elegido se guarda en la configuración local (`theme_id`, con `theme_updated_at`) y se sincroniza por cuenta en la tabla `user_preferences`. Si el identificador guardado no existe, se normaliza a uno válido.

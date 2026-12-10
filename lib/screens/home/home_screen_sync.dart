@@ -262,12 +262,12 @@ extension _HomeScreenSync on _HomeScreenState {
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
                   _cloudSyncFailed
-                      ? Icons.cloud_off_outlined
+                      ? AppIcons.cloudOff
                       : (_cloudSyncing
-                          ? Icons.sync_rounded
+                          ? AppIcons.sync
                           : (connected
-                              ? Icons.cloud_done_outlined
-                              : Icons.storage_rounded)),
+                              ? AppIcons.cloudDone
+                              : AppIcons.storage)),
                 ),
                 title: Text(
                   _cloudSyncing
@@ -327,7 +327,7 @@ extension _HomeScreenSync on _HomeScreenState {
                       Navigator.of(context).pop();
                       _scheduleCloudSync(immediate: true);
                     },
-              icon: const Icon(Icons.sync_rounded),
+              icon: const Icon(AppIcons.sync),
               label: const Text('Sincronizar ahora'),
             ),
         ],

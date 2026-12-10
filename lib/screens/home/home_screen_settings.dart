@@ -44,7 +44,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                           decoration: InputDecoration(
                             labelText: 'Contraseña actual',
                             prefixIcon:
-                                const Icon(Icons.lock_outline_rounded),
+                                const Icon(AppIcons.lock),
                             suffixIcon: IconButton(
                               tooltip: hideCurrent
                                   ? 'Mostrar contraseña'
@@ -56,8 +56,8 @@ extension _HomeScreenSettings on _HomeScreenState {
                                       ),
                               icon: Icon(
                                 hideCurrent
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
+                                    ? AppIcons.visibility
+                                    : AppIcons.visibilityOff,
                               ),
                             ),
                           ),
@@ -77,7 +77,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                           decoration: InputDecoration(
                             labelText: 'Nueva contraseña',
                             prefixIcon:
-                                const Icon(Icons.password_rounded),
+                                const Icon(AppIcons.password),
                             suffixIcon: IconButton(
                               tooltip: hideNew
                                   ? 'Mostrar contraseña'
@@ -89,8 +89,8 @@ extension _HomeScreenSettings on _HomeScreenState {
                                       ),
                               icon: Icon(
                                 hideNew
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
+                                    ? AppIcons.visibility
+                                    : AppIcons.visibilityOff,
                               ),
                             ),
                           ),
@@ -157,7 +157,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                 },
                           decoration: const InputDecoration(
                             labelText: 'Confirmar nueva contraseña',
-                            prefixIcon: Icon(Icons.lock_reset_rounded),
+                            prefixIcon: Icon(AppIcons.lockReset),
                           ),
                           validator: (value) {
                             if (value != newController.text) {
@@ -243,7 +243,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                           dimension: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Icon(Icons.password_rounded),
+                      : const Icon(AppIcons.password),
                   label: Text(
                     loading ? 'Actualizando…' : 'Guardar contraseña',
                   ),
@@ -328,19 +328,35 @@ extension _HomeScreenSettings on _HomeScreenState {
                       ),
                       tabs: [
                         const Tab(
-                          icon: Icon(Icons.palette_outlined),
+                          icon: _SettingsTabIcon(
+                            index: 0,
+                            icon: AppIcons.palette,
+                            selectedIcon: AppIcons.paletteFilled,
+                          ),
                           text: 'Apariencia',
                         ),
                         Tab(
-                          icon: const Icon(Icons.person_outline_rounded),
+                          icon: const _SettingsTabIcon(
+                            index: 1,
+                            icon: AppIcons.person,
+                            selectedIcon: AppIcons.personFilled,
+                          ),
                           text: compactDialog ? 'Cuenta' : 'Cuenta y nube',
                         ),
                         Tab(
-                          icon: const Icon(Icons.notifications_outlined),
+                          icon: const _SettingsTabIcon(
+                            index: 2,
+                            icon: AppIcons.notifications,
+                            selectedIcon: AppIcons.notificationsFilled,
+                          ),
                           text: compactDialog ? 'Avisos' : 'Notificaciones',
                         ),
                         Tab(
-                          icon: const Icon(Icons.info_outline_rounded),
+                          icon: const _SettingsTabIcon(
+                            index: 3,
+                            icon: AppIcons.info,
+                            selectedIcon: AppIcons.infoFilled,
+                          ),
                           text: compactDialog ? 'Info' : 'Acerca de',
                         ),
                       ],
@@ -437,7 +453,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                           );
                                           unawaited(_pushThemeToCloud());
                                         },
-                                  icon: const Icon(Icons.check_rounded),
+                                  icon: const Icon(AppIcons.check),
                                   label: const Text('Aplicar tema'),
                                 ),
                               ],
@@ -481,7 +497,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                               ),
                                     child: profile?.avatarUrl == null
                                         ? Icon(
-                                            Icons.person_rounded,
+                                            AppIcons.person,
                                             size: compactDialog ? 30 : 38,
                                             color: theme.colorScheme
                                                 .onSurfaceVariant,
@@ -601,7 +617,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                                       }
                                                     },
                                               icon: const Icon(
-                                                Icons.photo_camera_outlined,
+                                                AppIcons.camera,
                                               ),
                                               label: Text(
                                                 profileBusy
@@ -647,7 +663,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                                         }
                                                       },
                                                 icon: const Icon(
-                                                  Icons.delete_outline_rounded,
+                                                  AppIcons.trash,
                                                 ),
                                                 label: Text(
                                                   compactDialog
@@ -674,7 +690,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                 labelText: 'Nombre visible',
                                 helperText:
                                     'Opcional. Máximo 40 caracteres.',
-                                prefixIcon: Icon(Icons.badge_outlined),
+                                prefixIcon: Icon(AppIcons.badge),
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -689,7 +705,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                 helperText:
                                     '3–24 caracteres: letras, números y guion bajo.',
                                 prefixIcon:
-                                    Icon(Icons.alternate_email_rounded),
+                                    Icon(AppIcons.mention),
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -749,7 +765,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                           }
                                         }
                                       },
-                                icon: const Icon(Icons.save_outlined),
+                                icon: const Icon(AppIcons.save),
                                 label: Text(
                                   profileBusy
                                       ? 'Guardando…'
@@ -799,10 +815,10 @@ extension _HomeScreenSettings on _HomeScreenState {
                                     children: [
                                       Icon(
                                         _cloudSyncFailed
-                                            ? Icons.cloud_off_outlined
+                                            ? AppIcons.cloudOff
                                             : (_cloudSyncing
-                                                ? Icons.sync_rounded
-                                                : Icons.cloud_done_outlined),
+                                                ? AppIcons.sync
+                                                : AppIcons.cloudDone),
                                         size: 20,
                                       ),
                                       const SizedBox(width: 8),
@@ -848,7 +864,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                       _showSyncStatus();
                                     },
                                     icon: const Icon(
-                                      Icons.info_outline_rounded,
+                                      AppIcons.info,
                                     ),
                                     label: const Text('Ver detalles'),
                                   ),
@@ -934,7 +950,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                             strokeWidth: 2,
                                           ),
                                         )
-                                      : const Icon(Icons.sync_rounded),
+                                      : const Icon(AppIcons.sync),
                                   label: Text(
                                     uploadingCloud
                                         ? 'Sincronizando…'
@@ -949,7 +965,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                           await _showChangePasswordDialog();
                                         },
                                   icon:
-                                      const Icon(Icons.password_rounded),
+                                      const Icon(AppIcons.password),
                                   label:
                                       const Text('Cambiar contraseña'),
                                 ),
@@ -972,7 +988,7 @@ extension _HomeScreenSettings on _HomeScreenState {
                                             }
                                           }
                                         },
-                                  icon: const Icon(Icons.logout_rounded),
+                                  icon: const Icon(AppIcons.logout),
                                   label: const Text('Cerrar sesión'),
                                 ),
                               ],
@@ -1122,3 +1138,27 @@ extension _HomeScreenSettings on _HomeScreenState {
       usernameController.dispose();
     }
   }}
+
+/// Icono de una pestaña de Ajustes: relleno si la pestaña está seleccionada.
+class _SettingsTabIcon extends StatelessWidget {
+  const _SettingsTabIcon({
+    required this.index,
+    required this.icon,
+    required this.selectedIcon,
+  });
+
+  final int index;
+  final IconData icon;
+  final IconData selectedIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = DefaultTabController.maybeOf(context);
+    if (controller == null) return Icon(icon);
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) =>
+          Icon(controller.index == index ? selectedIcon : icon),
+    );
+  }
+}

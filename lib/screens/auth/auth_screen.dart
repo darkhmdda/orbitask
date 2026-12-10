@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/app_icons.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/orbitask_brand.dart';
 
@@ -85,7 +86,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             textInputAction: TextInputAction.next,
                             decoration: const InputDecoration(
                               labelText: 'Nombre',
-                              prefixIcon: Icon(Icons.person_outline_rounded),
+                              prefixIcon: Icon(AppIcons.person),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -97,7 +98,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           autofillHints: const [AutofillHints.email],
                           decoration: const InputDecoration(
                             labelText: 'Correo electrónico',
-                            prefixIcon: Icon(Icons.mail_outline_rounded),
+                            prefixIcon: Icon(AppIcons.mail),
                           ),
                           validator: (value) {
                             final email = value?.trim() ?? '';
@@ -122,7 +123,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           },
                           decoration: InputDecoration(
                             labelText: 'Contraseña',
-                            prefixIcon: const Icon(Icons.lock_outline_rounded),
+                            prefixIcon: const Icon(AppIcons.lock),
                             suffixIcon: IconButton(
                               tooltip: _hidePassword
                                   ? 'Mostrar contraseña'
@@ -132,8 +133,8 @@ class _AuthScreenState extends State<AuthScreen> {
                               ),
                               icon: Icon(
                                 _hidePassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
+                                    ? AppIcons.visibility
+                                    : AppIcons.visibilityOff,
                               ),
                             ),
                           ),
@@ -163,7 +164,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             onFieldSubmitted: (_) => _submit(),
                             decoration: const InputDecoration(
                               labelText: 'Confirmar contraseña',
-                              prefixIcon: Icon(Icons.lock_reset_rounded),
+                              prefixIcon: Icon(AppIcons.lockReset),
                             ),
                             validator: (value) {
                               if (value != _passwordController.text) {
@@ -200,8 +201,8 @@ class _AuthScreenState extends State<AuthScreen> {
                                 )
                               : Icon(
                                   _creatingAccount
-                                      ? Icons.person_add_alt_1_rounded
-                                      : Icons.login_rounded,
+                                      ? AppIcons.personAdd
+                                      : AppIcons.login,
                                 ),
                           label: Text(
                             _loading

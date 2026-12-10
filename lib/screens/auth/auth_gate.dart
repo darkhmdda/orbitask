@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/app_icons.dart';
 import '../../database/local_database.dart';
 import '../../services/auth_service.dart';
 import 'auth_screen.dart';
@@ -134,7 +135,7 @@ class _PasswordRecoveryScreenState extends State<_PasswordRecoveryScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Icon(Icons.lock_reset_rounded, size: 48),
+                        const Icon(AppIcons.lockReset, size: 48),
                         const SizedBox(height: 16),
                         Text(
                           'Crea una nueva contraseña',
@@ -158,7 +159,7 @@ class _PasswordRecoveryScreenState extends State<_PasswordRecoveryScreen> {
                           decoration: InputDecoration(
                             labelText: 'Nueva contraseña',
                             prefixIcon:
-                                const Icon(Icons.lock_outline_rounded),
+                                const Icon(AppIcons.lock),
                             suffixIcon: IconButton(
                               tooltip: _hidePassword
                                   ? 'Mostrar contraseña'
@@ -168,8 +169,8 @@ class _PasswordRecoveryScreenState extends State<_PasswordRecoveryScreen> {
                               ),
                               icon: Icon(
                                 _hidePassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
+                                    ? AppIcons.visibility
+                                    : AppIcons.visibilityOff,
                               ),
                             ),
                           ),
@@ -188,7 +189,7 @@ class _PasswordRecoveryScreenState extends State<_PasswordRecoveryScreen> {
                           onFieldSubmitted: (_) => _savePassword(),
                           decoration: const InputDecoration(
                             labelText: 'Confirmar contraseña',
-                            prefixIcon: Icon(Icons.lock_reset_rounded),
+                            prefixIcon: Icon(AppIcons.lockReset),
                           ),
                           validator: (value) {
                             if (value != _passwordController.text) {
@@ -214,7 +215,7 @@ class _PasswordRecoveryScreenState extends State<_PasswordRecoveryScreen> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Icon(Icons.password_rounded),
+                              : const Icon(AppIcons.password),
                           label: Text(
                             _loading
                                 ? 'Actualizando…'
@@ -260,7 +261,7 @@ class _AccountMismatchScreen extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.shield_outlined, size: 48),
+                      const Icon(AppIcons.shield, size: 48),
                       const SizedBox(height: 16),
                       Text(
                         'Este espacio local pertenece a otra cuenta',
@@ -282,7 +283,7 @@ class _AccountMismatchScreen extends StatelessWidget {
                         onPressed: () async {
                           await authService.signOut();
                         },
-                        icon: const Icon(Icons.logout_rounded),
+                        icon: const Icon(AppIcons.logout),
                         label: const Text('Cerrar sesión'),
                       ),
                     ],

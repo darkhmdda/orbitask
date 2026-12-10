@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_icons.dart';
+
 class ListIconOption {
   const ListIconOption({
     required this.key,
@@ -13,16 +15,16 @@ class ListIconOption {
 }
 
 const List<ListIconOption> listIconOptions = [
-  ListIconOption(key: 'list', label: 'Lista', icon: Icons.list_alt_rounded),
-  ListIconOption(key: 'inbox', label: 'Bandeja', icon: Icons.inbox_rounded),
-  ListIconOption(key: 'school', label: 'Universidad', icon: Icons.school_rounded),
-  ListIconOption(key: 'home', label: 'Personal', icon: Icons.home_rounded),
-  ListIconOption(key: 'computer', label: 'Proyectos', icon: Icons.computer_rounded),
-  ListIconOption(key: 'shopping', label: 'Compras', icon: Icons.shopping_cart_rounded),
-  ListIconOption(key: 'idea', label: 'Ideas', icon: Icons.lightbulb_rounded),
-  ListIconOption(key: 'target', label: 'Objetivos', icon: Icons.track_changes_rounded),
-  ListIconOption(key: 'star', label: 'Favoritos', icon: Icons.star_rounded),
-  ListIconOption(key: 'tools', label: 'Herramientas', icon: Icons.handyman_rounded),
+  ListIconOption(key: 'list', label: 'Lista', icon: AppIcons.list),
+  ListIconOption(key: 'inbox', label: 'Bandeja', icon: AppIcons.inbox),
+  ListIconOption(key: 'school', label: 'Universidad', icon: AppIcons.school),
+  ListIconOption(key: 'home', label: 'Personal', icon: AppIcons.home),
+  ListIconOption(key: 'computer', label: 'Proyectos', icon: AppIcons.computer),
+  ListIconOption(key: 'shopping', label: 'Compras', icon: AppIcons.shopping),
+  ListIconOption(key: 'idea', label: 'Ideas', icon: AppIcons.idea),
+  ListIconOption(key: 'target', label: 'Objetivos', icon: AppIcons.target),
+  ListIconOption(key: 'star', label: 'Favoritos', icon: AppIcons.star),
+  ListIconOption(key: 'tools', label: 'Herramientas', icon: AppIcons.tools),
 ];
 
 String normalizeListIconKey(String value) {
@@ -41,18 +43,20 @@ String normalizeListIconKey(String value) {
   };
 }
 
-IconData listIconData(String value) {
+/// Icono de una lista. Con [filled], la versión rellena: la de la lista
+/// seleccionada.
+IconData listIconData(String value, {bool filled = false}) {
   return switch (normalizeListIconKey(value)) {
-    'inbox' => Icons.inbox_rounded,
-    'school' => Icons.school_rounded,
-    'home' => Icons.home_rounded,
-    'computer' => Icons.computer_rounded,
-    'shopping' => Icons.shopping_cart_rounded,
-    'idea' => Icons.lightbulb_rounded,
-    'target' => Icons.track_changes_rounded,
-    'star' => Icons.star_rounded,
-    'tools' => Icons.handyman_rounded,
-    'list' => Icons.list_alt_rounded,
-    _ => Icons.folder_rounded,
+    'inbox' => filled ? AppIcons.inboxFilled : AppIcons.inbox,
+    'school' => filled ? AppIcons.schoolFilled : AppIcons.school,
+    'home' => filled ? AppIcons.homeFilled : AppIcons.home,
+    'computer' => filled ? AppIcons.computerFilled : AppIcons.computer,
+    'shopping' => filled ? AppIcons.shoppingFilled : AppIcons.shopping,
+    'idea' => filled ? AppIcons.ideaFilled : AppIcons.idea,
+    'target' => filled ? AppIcons.targetFilled : AppIcons.target,
+    'star' => filled ? AppIcons.starFilled : AppIcons.star,
+    'tools' => filled ? AppIcons.toolsFilled : AppIcons.tools,
+    'list' => filled ? AppIcons.listFilled : AppIcons.list,
+    _ => filled ? AppIcons.folderFilled : AppIcons.folder,
   };
 }
