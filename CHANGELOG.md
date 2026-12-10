@@ -4,6 +4,10 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ## [Sin publicar]
 
+### Corregido
+
+- Web: los recordatorios de tareas a más de unos 24 días saltaban nada más abrir Orbitask. El navegador no admite temporizadores tan largos (`setTimeout` se desborda pasados 2^31-1 ms y dispara al momento); ahora se programan en tramos de 20 días como máximo. Test nuevo en `test/web_timer_delay_test.dart`.
+
 ## [1.2.0] - 2026-12-10
 
 Iconos nuevos en todas las plataformas. Probado en la versión de prueba v0.26-dev.

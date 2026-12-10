@@ -5,6 +5,7 @@ import 'package:web/web.dart' as web;
 
 import '../models/reminder.dart';
 import '../models/task.dart';
+import 'web_timer_delay.dart';
 
 class ReminderScheduleResult {
   const ReminderScheduleResult({
@@ -59,8 +60,7 @@ class NotificationService {
     await requestPermissions();
 
     final id = notificationId(reminder.id);
-    _timers[id] = Timer(delay, () async {
-      _timers.remove(id);
+    _armTimer(id, reminder.scheduledAt, () async {
       await showNow(
         title: task.title,
         body: task.description.trim().isEmpty
@@ -79,6 +79,26 @@ class NotificationService {
           ? 'En Web, la notificación funciona mientras Orbitask permanezca abierto en esta pestaña.'
           : 'Permite las notificaciones del navegador para recibir recordatorios mientras Orbitask esté abierto.',
     );
+  }
+
+  /// Programa [onFire] para [fireAt] en tramos de [maxWebTimerDelay] como
+  /// mucho, porque un `setTimeout` de más de unos 24,8 días salta al momento.
+  void _armTimer(int id, DateTime fireAt, Future<void> Function() onFire) {
+    final remaining = fireAt.difference(DateTime.now());
+    if (remaining <= Duration.zero) {
+      _timers.remove(id);
+      unawaited(onFire());
+      return;
+    }
+    final step = nextWebTimerStep(remaining);
+    _timers[id] = Timer(step, () {
+      if (step == remaining) {
+        _timers.remove(id);
+        unawaited(onFire());
+      } else {
+        _armTimer(id, fireAt, onFire);
+      }
+    });
   }
 
   Future<void> cancelReminder(String reminderId) async {

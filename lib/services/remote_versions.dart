@@ -7,7 +7,7 @@
 /// actúa como red de seguridad ante cambios concurrentes.
 class RemoteVersions {
   RemoteVersions(Map<String, Map<String, DateTime>> byTable)
-      : _byTable = byTable;
+    : _byTable = byTable;
 
   /// Construye las versiones a partir de las filas devueltas por Supabase.
   /// Las filas sin `id` o con un `updated_at` ilegible se ignoran, de modo que

@@ -49,9 +49,7 @@ class NotificationService {
 
     final settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      linux: LinuxInitializationSettings(
-        defaultActionName: 'Abrir Orbitask',
-      ),
+      linux: LinuxInitializationSettings(defaultActionName: 'Abrir Orbitask'),
       windows: WindowsInitializationSettings(
         appName: 'Orbitask',
         appUserModelId: _windowsAppId,
@@ -74,8 +72,10 @@ class NotificationService {
     if (!_initialized) return;
 
     if (Platform.isAndroid) {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       await android?.requestNotificationsPermission();
 
       if (exactAlarms) {
@@ -126,8 +126,7 @@ class NotificationService {
       return const ReminderScheduleResult(
         scheduled: true,
         survivesAppExit: false,
-        warning:
-            'Linux no pudo crear un temporizador del sistema; el aviso funcionará mientras Orbitask permanezca abierto.',
+        warning: 'Linux no pudo crear un temporizador del sistema; el aviso funcionará mientras Orbitask permanezca abierto.',
       );
     }
 
@@ -155,8 +154,10 @@ class NotificationService {
     var exactAlarmGranted = false;
 
     if (Platform.isAndroid) {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       exactAlarmGranted =
           await android?.canScheduleExactNotifications() ?? false;
       if (exactAlarmGranted) {
@@ -292,23 +293,20 @@ class NotificationService {
         '${date.second.toString().padLeft(2, '0')}';
 
     try {
-      final result = await Process.run(
-        systemdRun,
-        [
-          '--user',
-          '--quiet',
-          '--collect',
-          '--unit=$unit',
-          '--on-calendar=$calendar',
-          '--timer-property=AccuracySec=1s',
-          notifySend,
-          '--app-name=Orbitask',
-          '--urgency=critical',
-          '--icon=appointment-soon',
-          'Orbitask',
-          'Recordatorio: ${task.title}',
-        ],
-      );
+      final result = await Process.run(systemdRun, [
+        '--user',
+        '--quiet',
+        '--collect',
+        '--unit=$unit',
+        '--on-calendar=$calendar',
+        '--timer-property=AccuracySec=1s',
+        notifySend,
+        '--app-name=Orbitask',
+        '--urgency=critical',
+        '--icon=appointment-soon',
+        'Orbitask',
+        'Recordatorio: ${task.title}',
+      ]);
 
       return result.exitCode == 0;
     } catch (_) {
@@ -322,14 +320,18 @@ class NotificationService {
 
     final unit = _linuxUnit(notificationId);
     try {
-      await Process.run(
-        systemctl,
-        ['--user', 'stop', '$unit.timer', '$unit.service'],
-      );
-      await Process.run(
-        systemctl,
-        ['--user', 'reset-failed', '$unit.timer', '$unit.service'],
-      );
+      await Process.run(systemctl, [
+        '--user',
+        'stop',
+        '$unit.timer',
+        '$unit.service',
+      ]);
+      await Process.run(systemctl, [
+        '--user',
+        'reset-failed',
+        '$unit.timer',
+        '$unit.service',
+      ]);
     } catch (_) {}
   }
 
@@ -360,6 +362,5 @@ class NotificationService {
     }
   }
 
-  String _linuxUnit(int notificationId) =>
-      'orbitask-reminder-$notificationId';
+  String _linuxUnit(int notificationId) => 'orbitask-reminder-$notificationId';
 }
