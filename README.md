@@ -15,7 +15,7 @@ Orbitask es una aplicación de tareas multiplataforma hecha con Flutter. Organiz
 
 ## Estado
 
-La última versión estable es la **1.1.0** (consulta el [CHANGELOG](CHANGELOG.md)). La versión Web se despliega desde `main`, por lo que siempre refleja el código más reciente.
+La última versión estable es la **1.2.0** (consulta el [CHANGELOG](CHANGELOG.md)). La versión Web se despliega desde `main`, por lo que siempre refleja el código más reciente.
 
 | Plataforma | Estado |
 | ---------- | ------ |
