@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/app_icons.dart';
 import '../core/app_version.dart';
 import '../core/changelog.dart';
 import 'orbitask_brand.dart';
@@ -220,7 +221,7 @@ class _VersionCard extends StatelessWidget {
 
     final button = FilledButton.icon(
       onPressed: onDownload,
-      icon: const Icon(Icons.download_rounded),
+      icon: const Icon(AppIcons.download),
       label: Text(
         version.isWeb
             ? 'Descargar la app'

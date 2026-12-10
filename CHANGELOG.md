@@ -4,6 +4,14 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Iconos nuevos en toda la app y en los widgets de Android: Orbitask pasa de Material Icons a **Fluent UI System Icons** (Microsoft). Lo seleccionado (Inicio, Hoy, Importantes, Completadas, Papelera, la lista abierta y la pestaña activa de Ajustes) usa el icono relleno y lo demás el de contorno, siempre con el color del tema. «Hoy» pasa a ser un calendario con la fecha del día.
+
+### Interno
+
+- Nueva dependencia `fluentui_system_icons` (MIT). Todos los iconos se definen en `lib/core/app_icons.dart`, así que cambiar uno o la familia entera se hace en un solo archivo. `listIconData` acepta `filled` para la lista seleccionada. El icono de «Hoy» es un widget propio (`TodayIcon`): el calendario en blanco de Fluent con el número del día. Los cuatro iconos de los widgets de Android (completar, «+» y las flechas del calendario) son vectores convertidos de los SVG de Fluent. Tests nuevos en `test/app_icons_test.dart`.
+
 ## [1.1.0] - 2026-11-25
 
 Primera versión estable desde la 1.0.0. Reúne todo lo probado en las versiones de prueba v0.10-dev a v0.24-dev para Android, Windows, Linux y la web. (La 1.0.1 de este historial no llegó a publicarse como release; sus correcciones van incluidas aquí).

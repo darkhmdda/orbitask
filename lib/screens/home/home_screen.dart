@@ -1,3 +1,4 @@
+import '../../core/app_icons.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -24,6 +25,7 @@ import '../../services/reminder_plan.dart';
 import '../../widgets/about_orbitask.dart';
 import '../../widgets/orbitask_brand.dart';
 import '../../widgets/task_card.dart';
+import '../../widgets/today_icon.dart';
 import '../../widgets/theme_picker.dart';
 import '../list_manager/list_manager_dialog.dart';
 import '../task_form/task_form_dialog.dart';
@@ -292,23 +294,23 @@ class _HomeScreenState extends State<HomeScreen>
                   onDestinationSelected: _selectFilter,
                   destinations: const [
                     NavigationDestination(
-                      icon: Icon(Icons.home_outlined),
-                      selectedIcon: Icon(Icons.home_rounded),
+                      icon: Icon(AppIcons.home),
+                      selectedIcon: Icon(AppIcons.homeFilled),
                       label: 'Inicio',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.today_outlined),
-                      selectedIcon: Icon(Icons.today_rounded),
+                      icon: TodayIcon(),
+                      selectedIcon: TodayIcon(filled: true),
                       label: 'Hoy',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.star_border_rounded),
-                      selectedIcon: Icon(Icons.star_rounded),
+                      icon: Icon(AppIcons.star),
+                      selectedIcon: Icon(AppIcons.starFilled),
                       label: 'Importantes',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.check_circle_outline_rounded),
-                      selectedIcon: Icon(Icons.check_circle_rounded),
+                      icon: Icon(AppIcons.completed),
+                      selectedIcon: Icon(AppIcons.completedFilled),
                       label: 'Hechas',
                     ),
                   ],
@@ -321,7 +323,7 @@ class _HomeScreenState extends State<HomeScreen>
                       tooltip: _keyboardShortcutsEnabled
                           ? 'Nueva tarea (${_shortcutLabel('Ctrl+N', 'Alt+N')})'
                           : 'Nueva tarea',
-                      icon: const Icon(Icons.add_rounded),
+                      icon: const Icon(AppIcons.add),
                       label: const Text('Nueva tarea'),
                     ),
         );
@@ -443,36 +445,36 @@ class _HomeScreenState extends State<HomeScreen>
             ),
             const SizedBox(height: 20),
             _SidebarItem(
-              icon: Icons.home_outlined,
-              selectedIcon: Icons.home_rounded,
+              icon: const Icon(AppIcons.home),
+              selectedIcon: const Icon(AppIcons.homeFilled),
               label: 'Inicio',
               selected: _selectedListId == null && _filterIndex == 0,
               onTap: () => _selectFilter(0),
             ),
             _SidebarItem(
-              icon: Icons.today_outlined,
-              selectedIcon: Icons.today_rounded,
+              icon: const TodayIcon(),
+              selectedIcon: const TodayIcon(filled: true),
               label: 'Hoy',
               selected: _selectedListId == null && _filterIndex == 1,
               onTap: () => _selectFilter(1),
             ),
             _SidebarItem(
-              icon: Icons.star_border_rounded,
-              selectedIcon: Icons.star_rounded,
+              icon: const Icon(AppIcons.star),
+              selectedIcon: const Icon(AppIcons.starFilled),
               label: 'Importantes',
               selected: _selectedListId == null && _filterIndex == 2,
               onTap: () => _selectFilter(2),
             ),
             _SidebarItem(
-              icon: Icons.check_circle_outline_rounded,
-              selectedIcon: Icons.check_circle_rounded,
+              icon: const Icon(AppIcons.completed),
+              selectedIcon: const Icon(AppIcons.completedFilled),
               label: 'Completadas',
               selected: _selectedListId == null && _filterIndex == 3,
               onTap: () => _selectFilter(3),
             ),
             _SidebarItem(
-              icon: Icons.delete_outline_rounded,
-              selectedIcon: Icons.delete_rounded,
+              icon: const Icon(AppIcons.trash),
+              selectedIcon: const Icon(AppIcons.trashFilled),
               label: 'Papelera',
               selected: _selectedListId == null && _filterIndex == 4,
               onTap: () => _selectFilter(4),
@@ -501,7 +503,7 @@ class _HomeScreenState extends State<HomeScreen>
                         : 'Administrar listas',
                     visualDensity: VisualDensity.compact,
                     onPressed: _openListManager,
-                    icon: const Icon(Icons.settings_outlined, size: 19),
+                    icon: const Icon(AppIcons.settings, size: 19),
                   ),
                 ],
               ),
@@ -531,7 +533,7 @@ class _HomeScreenState extends State<HomeScreen>
             ),
             OutlinedButton.icon(
               onPressed: _openListManager,
-              icon: const Icon(Icons.create_new_folder_outlined),
+              icon: const Icon(AppIcons.folderAdd),
               label: const Text('Administrar listas'),
             ),
           ],
@@ -600,7 +602,7 @@ class _HomeScreenState extends State<HomeScreen>
                       IconButton.filledTonal(
                         tooltip: 'Resumen',
                         onPressed: _showMobileSummarySheet,
-                        icon: const Icon(Icons.bar_chart_rounded),
+                        icon: const Icon(AppIcons.stats),
                       ),
                   ],
                 ),
@@ -626,15 +628,15 @@ class _HomeScreenState extends State<HomeScreen>
                       onPressed: () => _selectFilter(4),
                       icon: Icon(
                         _filterIndex == 4
-                            ? Icons.delete_rounded
-                            : Icons.delete_outline_rounded,
+                            ? AppIcons.trashFilled
+                            : AppIcons.trash,
                       ),
                     ),
                     if (showMobileListButton)
                       IconButton(
                         tooltip: 'Listas',
                         onPressed: _showListsPicker,
-                        icon: const Icon(Icons.folder_outlined),
+                        icon: const Icon(AppIcons.folder),
                       ),
                     IconButton(
                       tooltip: _searchVisible
@@ -645,8 +647,8 @@ class _HomeScreenState extends State<HomeScreen>
                       onPressed: _toggleSearch,
                       icon: Icon(
                         _searchVisible
-                            ? Icons.search_off_rounded
-                            : Icons.search_rounded,
+                            ? AppIcons.searchEmpty
+                            : AppIcons.search,
                       ),
                     ),
                     IconButton(
@@ -654,7 +656,7 @@ class _HomeScreenState extends State<HomeScreen>
                           ? 'Ajustes (${_shortcutLabel('Ctrl+,', 'Alt+A')})'
                           : 'Ajustes',
                       onPressed: _showSettingsInfo,
-                      icon: const Icon(Icons.settings_outlined),
+                      icon: const Icon(AppIcons.settings),
                     ),
                   ],
                 ),
@@ -697,14 +699,14 @@ class _HomeScreenState extends State<HomeScreen>
                         onPressed: () => _selectFilter(4),
                         icon: Icon(
                           _filterIndex == 4
-                              ? Icons.delete_rounded
-                              : Icons.delete_outline_rounded,
+                              ? AppIcons.trashFilled
+                              : AppIcons.trash,
                         ),
                       ),
                       IconButton(
                         tooltip: 'Listas',
                         onPressed: _showListsPicker,
-                        icon: const Icon(Icons.folder_outlined),
+                        icon: const Icon(AppIcons.folder),
                       ),
                     ],
                     IconButton(
@@ -712,14 +714,14 @@ class _HomeScreenState extends State<HomeScreen>
                       onPressed: _toggleSearch,
                       icon: Icon(
                         _searchVisible
-                            ? Icons.search_off_rounded
-                            : Icons.search_rounded,
+                            ? AppIcons.searchEmpty
+                            : AppIcons.search,
                       ),
                     ),
                     IconButton(
                       tooltip: 'Ajustes',
                       onPressed: _showSettingsInfo,
-                      icon: const Icon(Icons.settings_outlined),
+                      icon: const Icon(AppIcons.settings),
                     ),
                   ],
                 ),
@@ -758,7 +760,7 @@ class _HomeScreenState extends State<HomeScreen>
                     if (_filterIndex == 4 && visibleTasks.isNotEmpty) ...[
                       TextButton.icon(
                         onPressed: _emptyTrash,
-                        icon: const Icon(Icons.delete_sweep_outlined),
+                        icon: const Icon(AppIcons.deleteSweep),
                         label: const Text('Vaciar papelera'),
                       ),
                       const SizedBox(width: 8),
@@ -849,12 +851,12 @@ class _HomeScreenState extends State<HomeScreen>
       textInputAction: TextInputAction.done,
       onSubmitted: (_) => _quickAdd(),
       decoration: InputDecoration(
-        prefixIcon: const Icon(Icons.add_task_rounded),
+        prefixIcon: const Icon(AppIcons.addTask),
         hintText: 'Anota una tarea rápidamente…  ·  $suffix',
         suffixIcon: IconButton(
           tooltip: 'Agregar tarea',
           onPressed: _quickAdd,
-          icon: const Icon(Icons.arrow_forward_rounded),
+          icon: const Icon(AppIcons.arrowForward),
         ),
       ),
     );
@@ -928,7 +930,7 @@ class _HomeScreenState extends State<HomeScreen>
                 setState(() => _searchQuery = value.trim().toLowerCase());
               },
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search_rounded),
+                prefixIcon: const Icon(AppIcons.search),
                 hintText: 'Buscar por título, descripción o subtarea…',
                 suffixIcon: _searchQuery.isEmpty
                     ? null
@@ -940,7 +942,7 @@ class _HomeScreenState extends State<HomeScreen>
                             _searchQuery = '';
                           });
                         },
-                        icon: const Icon(Icons.close_rounded),
+                        icon: const Icon(AppIcons.close),
                       ),
               ),
             ),
@@ -978,7 +980,7 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ],
                   child: _FilterButton(
-                    icon: Icons.flag_outlined,
+                    icon: AppIcons.flag,
                     label: _priorityFilterLabel(),
                     active: _priorityFilter != _TaskPriorityFilter.all,
                   ),
@@ -1005,7 +1007,7 @@ class _HomeScreenState extends State<HomeScreen>
                       ),
                     ],
                     child: _FilterButton(
-                      icon: Icons.folder_outlined,
+                      icon: AppIcons.folder,
                       label: selectedFilterList?.name ?? 'Todas las listas',
                       active: _filterListId != null,
                     ),
@@ -1042,7 +1044,7 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ],
                   child: _FilterButton(
-                    icon: Icons.sort_rounded,
+                    icon: AppIcons.sort,
                     label: _taskSortLabel(),
                     active: _taskSort != _TaskSort.smart,
                   ),
@@ -1050,7 +1052,7 @@ class _HomeScreenState extends State<HomeScreen>
                 if (_hasTaskFilters)
                   TextButton.icon(
                     onPressed: _clearTaskFilters,
-                    icon: const Icon(Icons.filter_alt_off_outlined),
+                    icon: const Icon(AppIcons.filterOff),
                     label: const Text('Limpiar'),
                   ),
               ],
@@ -1360,7 +1362,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
                 const Divider(),
                 ListTile(
-                  leading: const Icon(Icons.settings_outlined),
+                  leading: const Icon(AppIcons.settings),
                   title: const Text('Administrar listas'),
                   onTap: () => Navigator.of(context).pop('__manage__'),
                 ),

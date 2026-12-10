@@ -47,25 +47,25 @@ class _MobileSummarySheet extends StatelessWidget {
               childAspectRatio: 1.8,
               children: [
                 _SummaryCard(
-                  icon: Icons.date_range_rounded,
+                  icon: AppIcons.calendarRange,
                   label: 'Próximos 7 días',
                   count: nextSevenDaysCount,
                   onTap: () => Navigator.of(context).pop(5),
                 ),
                 _SummaryCard(
-                  icon: Icons.warning_amber_rounded,
+                  icon: AppIcons.warning,
                   label: 'Vencidas',
                   count: overdueCount,
                   onTap: () => Navigator.of(context).pop(6),
                 ),
                 _SummaryCard(
-                  icon: Icons.event_busy_rounded,
+                  icon: AppIcons.calendarCancel,
                   label: 'Sin fecha',
                   count: withoutDateCount,
                   onTap: () => Navigator.of(context).pop(7),
                 ),
                 _SummaryCard(
-                  icon: Icons.list_alt_rounded,
+                  icon: AppIcons.list,
                   label: 'Todas',
                   count: totalPendingCount,
                   onTap: () => Navigator.of(context).pop(0),
@@ -169,7 +169,7 @@ class _TrashTaskCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
-              Icons.delete_outline_rounded,
+              AppIcons.trash,
               color: theme.colorScheme.onSurfaceVariant,
             ),
             const SizedBox(width: 12),
@@ -222,12 +222,12 @@ class _TrashTaskCard extends StatelessWidget {
             IconButton(
               tooltip: 'Restaurar',
               onPressed: onRestore,
-              icon: const Icon(Icons.restore_rounded),
+              icon: const Icon(AppIcons.restore),
             ),
             IconButton(
               tooltip: 'Eliminar definitivamente',
               onPressed: onDeletePermanently,
-              icon: const Icon(Icons.delete_forever_outlined),
+              icon: const Icon(AppIcons.deleteForever),
             ),
           ],
         ),
@@ -276,7 +276,7 @@ class _FilterButton extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 4),
-          const Icon(Icons.arrow_drop_down_rounded, size: 19),
+          const Icon(AppIcons.dropdown, size: 19),
         ],
       ),
     );
@@ -292,8 +292,8 @@ class _SidebarItem extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
-  final IconData selectedIcon;
+  final Widget icon;
+  final Widget selectedIcon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -308,11 +308,14 @@ class _SidebarItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         selected: selected,
-        leading: Icon(
-          selected ? selectedIcon : icon,
-          color: selected
-              ? Theme.of(context).colorScheme.primary
-              : Theme.of(context).colorScheme.onSurfaceVariant,
+        leading: IconTheme.merge(
+          data: IconThemeData(
+            size: 24,
+            color: selected
+                ? Theme.of(context).colorScheme.primary
+                : Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+          child: selected ? selectedIcon : icon,
         ),
         title: Text(label),
         onTap: onTap,
@@ -345,7 +348,7 @@ class _SidebarListItem extends StatelessWidget {
         ),
         selected: selected,
         leading: Icon(
-          listIconData(list.icon),
+          listIconData(list.icon, filled: selected),
           size: 21,
           color: selected
               ? Theme.of(context).colorScheme.primary
@@ -410,12 +413,12 @@ class _LocalStatusChip extends StatelessWidget {
               children: [
                 Icon(
                   loading || cloudSyncing
-                      ? Icons.sync_rounded
+                      ? AppIcons.sync
                       : (cloudSyncFailed
-                          ? Icons.cloud_off_outlined
+                          ? AppIcons.cloudOff
                           : (cloudConnected
-                              ? Icons.cloud_done_outlined
-                              : Icons.storage_rounded)),
+                              ? AppIcons.cloudDone
+                              : AppIcons.storage)),
                   size: 16,
                 ),
                 const SizedBox(width: 6),
@@ -475,7 +478,7 @@ class _DatabaseErrorState extends StatelessWidget {
       child: Column(
         children: [
           Icon(
-            Icons.storage_rounded,
+            AppIcons.storage,
             size: 46,
             color: theme.colorScheme.onErrorContainer,
           ),
@@ -491,7 +494,7 @@ class _DatabaseErrorState extends StatelessWidget {
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: onRetry,
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(AppIcons.refresh),
             label: const Text('Reintentar'),
           ),
         ],
@@ -518,7 +521,7 @@ class _EmptyState extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Icon(Icons.task_alt_rounded, size: 46),
+          const Icon(AppIcons.completed, size: 46),
           const SizedBox(height: 12),
           Text(
             message,

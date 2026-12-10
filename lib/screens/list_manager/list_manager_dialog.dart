@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_icons.dart';
 import '../../core/list_icons.dart';
 import '../../models/task_list.dart';
 import '../../repositories/todo_repository.dart';
@@ -67,7 +68,7 @@ class _ListManagerDialogState extends State<ListManagerDialog> {
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: _createList,
-              icon: const Icon(Icons.create_new_folder_outlined),
+              icon: const Icon(AppIcons.folderAdd),
               label: const Text('Nueva lista'),
             ),
           ],
@@ -220,14 +221,14 @@ class _ListRow extends StatelessWidget {
           IconButton(
             tooltip: 'Editar lista',
             onPressed: onEdit,
-            icon: const Icon(Icons.edit_outlined),
+            icon: const Icon(AppIcons.edit),
           ),
           IconButton(
             tooltip: onDelete == null
                 ? 'Esta lista no se puede eliminar'
                 : 'Eliminar lista',
             onPressed: onDelete,
-            icon: const Icon(Icons.delete_outline_rounded),
+            icon: const Icon(AppIcons.trash),
           ),
         ],
       ),
@@ -279,7 +280,7 @@ class _ListEditorDialogState extends State<_ListEditorDialog> {
                 autofocus: true,
                 decoration: const InputDecoration(
                   labelText: 'Nombre',
-                  prefixIcon: Icon(Icons.drive_file_rename_outline_rounded),
+                  prefixIcon: Icon(AppIcons.rename),
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {

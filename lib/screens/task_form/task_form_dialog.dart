@@ -1,3 +1,4 @@
+import '../../core/app_icons.dart';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
@@ -178,7 +179,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       labelText: 'Título',
-                      prefixIcon: const Icon(Icons.task_alt_rounded),
+                      prefixIcon: const Icon(AppIcons.completed),
                       isDense: compact,
                     ),
                     validator: (value) {
@@ -195,7 +196,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                     maxLines: compact ? 3 : 4,
                     decoration: InputDecoration(
                       labelText: 'Descripción',
-                      prefixIcon: const Icon(Icons.notes_rounded),
+                      prefixIcon: const Icon(AppIcons.notes),
                       isDense: compact,
                     ),
                   ),
@@ -205,7 +206,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                     initialValue: _listId,
                     decoration: InputDecoration(
                       labelText: 'Lista',
-                      prefixIcon: const Icon(Icons.folder_outlined),
+                      prefixIcon: const Icon(AppIcons.folder),
                       isDense: compact,
                     ),
                     items: widget.lists
@@ -241,7 +242,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                     initialValue: _priority,
                     decoration: InputDecoration(
                       labelText: 'Prioridad',
-                      prefixIcon: const Icon(Icons.flag_outlined),
+                      prefixIcon: const Icon(AppIcons.flag),
                       isDense: compact,
                     ),
                     items: const [
@@ -286,13 +287,13 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                         if (compact) ...[
                           OutlinedButton.icon(
                             onPressed: _pickDate,
-                            icon: const Icon(Icons.calendar_month_rounded),
+                            icon: const Icon(AppIcons.calendar),
                             label: Text(_dateLabel()),
                           ),
                           const SizedBox(height: 8),
                           OutlinedButton.icon(
                             onPressed: _dueDate == null ? null : _pickTime,
-                            icon: const Icon(Icons.schedule_rounded),
+                            icon: const Icon(AppIcons.clock),
                             label: Text(_timeLabel()),
                           ),
                           if (_dueDate != null) ...[
@@ -300,7 +301,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                             TextButton.icon(
                               onPressed: () =>
                                   setState(() => _dueDate = null),
-                              icon: const Icon(Icons.close_rounded),
+                              icon: const Icon(AppIcons.close),
                               label: const Text('Quitar fecha'),
                             ),
                           ],
@@ -312,20 +313,20 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                               OutlinedButton.icon(
                                 onPressed: _pickDate,
                                 icon:
-                                    const Icon(Icons.calendar_month_rounded),
+                                    const Icon(AppIcons.calendar),
                                 label: Text(_dateLabel()),
                               ),
                               OutlinedButton.icon(
                                 onPressed:
                                     _dueDate == null ? null : _pickTime,
-                                icon: const Icon(Icons.schedule_rounded),
+                                icon: const Icon(AppIcons.clock),
                                 label: Text(_timeLabel()),
                               ),
                               if (_dueDate != null)
                                 TextButton.icon(
                                   onPressed: () =>
                                       setState(() => _dueDate = null),
-                                  icon: const Icon(Icons.close_rounded),
+                                  icon: const Icon(AppIcons.close),
                                   label: const Text('Quitar fecha'),
                                 ),
                             ],
@@ -350,7 +351,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                       ),
                       TextButton.icon(
                         onPressed: _addSubtask,
-                        icon: const Icon(Icons.add_rounded),
+                        icon: const Icon(AppIcons.add),
                         label: const Text('Agregar'),
                       ),
                     ],
@@ -394,7 +395,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                     FilledButton.icon(
                       onPressed: _save,
                       icon: Icon(
-                        _editing ? Icons.save_rounded : Icons.add_rounded,
+                        _editing ? AppIcons.save : AppIcons.add,
                       ),
                       label: Text(
                         _editing ? 'Guardar cambios' : 'Crear tarea',
@@ -417,7 +418,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
               FilledButton.icon(
                 onPressed: _save,
                 icon: Icon(
-                  _editing ? Icons.save_rounded : Icons.add_rounded,
+                  _editing ? AppIcons.save : AppIcons.add,
                 ),
                 label:
                     Text(_editing ? 'Guardar cambios' : 'Crear tarea'),
@@ -446,7 +447,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    Icons.attach_file_rounded,
+                    AppIcons.attach,
                     color: theme.colorScheme.primary,
                   ),
                   const SizedBox(width: 8),
@@ -460,7 +461,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
               ),
               TextButton.icon(
                 onPressed: _pickAttachments,
-                icon: const Icon(Icons.add_rounded),
+                icon: const Icon(AppIcons.add),
                 label: const Text('Agregar archivo'),
               ),
             ],
@@ -497,7 +498,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) =>
                                   const Icon(
-                                    Icons.image_outlined,
+                                    AppIcons.image,
                                     size: 34,
                                   ),
                             ),
@@ -505,8 +506,8 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                         else
                           Icon(
                             attachment.isPdf
-                                ? Icons.picture_as_pdf_outlined
-                                : Icons.insert_drive_file_outlined,
+                                ? AppIcons.pdf
+                                : AppIcons.file,
                             size: 34,
                           ),
                         const SizedBox(width: 10),
@@ -540,14 +541,14 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                             visualDensity: VisualDensity.compact,
                             iconSize: 22,
                             onPressed: () => _previewImage(attachment),
-                            icon: const Icon(Icons.visibility_outlined),
+                            icon: const Icon(AppIcons.visibility),
                           ),
                         IconButton(
                           tooltip: 'Descargar archivo',
                           visualDensity: VisualDensity.compact,
                           iconSize: 22,
                           onPressed: () => _downloadAttachment(attachment),
-                          icon: const Icon(Icons.download_rounded),
+                          icon: const Icon(AppIcons.download),
                         ),
                         IconButton(
                           tooltip: 'Eliminar adjunto',
@@ -555,7 +556,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                           iconSize: 22,
                           onPressed: () =>
                               setState(() => _attachments.removeAt(index)),
-                          icon: const Icon(Icons.delete_outline_rounded),
+                          icon: const Icon(AppIcons.trash),
                         ),
                       ],
                     ),
@@ -598,12 +599,12 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                     IconButton(
                       tooltip: 'Descargar imagen',
                       onPressed: () => _downloadAttachment(attachment),
-                      icon: const Icon(Icons.download_rounded),
+                      icon: const Icon(AppIcons.download),
                     ),
                     IconButton(
                       tooltip: 'Cerrar',
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close_rounded),
+                      icon: const Icon(AppIcons.close),
                     ),
                   ],
                 ),
@@ -769,7 +770,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    Icons.notifications_active_outlined,
+                    AppIcons.notificationsActive,
                     color: theme.colorScheme.primary,
                   ),
                   const SizedBox(width: 8),
@@ -783,7 +784,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
               ),
               TextButton.icon(
                 onPressed: _addReminder,
-                icon: const Icon(Icons.add_alarm_rounded),
+                icon: const Icon(AppIcons.alarm),
                 label: const Text('Agregar'),
               ),
             ],
@@ -824,7 +825,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
 
           final label = Row(
             children: [
-              const Icon(Icons.alarm_rounded, size: 20),
+              const Icon(AppIcons.alarm, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -848,14 +849,14 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                 tooltip: 'Editar recordatorio',
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _editReminder(index),
-                icon: const Icon(Icons.edit_outlined),
+                icon: const Icon(AppIcons.edit),
               ),
               IconButton(
                 tooltip: 'Eliminar recordatorio',
                 visualDensity: VisualDensity.compact,
                 onPressed: () =>
                     setState(() => _reminderEditors.removeAt(index)),
-                icon: const Icon(Icons.delete_outline_rounded),
+                icon: const Icon(AppIcons.trash),
               ),
             ],
           );
@@ -912,7 +913,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
         IconButton(
           tooltip: 'Eliminar subtarea',
           onPressed: () => _removeSubtask(index),
-          icon: const Icon(Icons.delete_outline_rounded),
+          icon: const Icon(AppIcons.trash),
         ),
       ],
     );
@@ -1237,7 +1238,7 @@ class _ReminderPickerDialogState extends State<_ReminderPickerDialog> {
               const SizedBox(height: 12),
             ],
             ChoiceChip(
-              avatar: const Icon(Icons.edit_calendar_outlined, size: 18),
+              avatar: const Icon(AppIcons.calendarEdit, size: 18),
               label: const Text('Fecha personalizada'),
               selected: _custom,
               onSelected: (_) {
@@ -1253,7 +1254,7 @@ class _ReminderPickerDialogState extends State<_ReminderPickerDialog> {
                 initialValue: _offsetMinutes,
                 decoration: const InputDecoration(
                   labelText: 'Avisarme',
-                  prefixIcon: Icon(Icons.alarm_rounded),
+                  prefixIcon: Icon(AppIcons.alarm),
                 ),
                 items: const [
                   DropdownMenuItem(value: 0, child: Text('A la hora')),
@@ -1273,12 +1274,12 @@ class _ReminderPickerDialogState extends State<_ReminderPickerDialog> {
                 children: [
                   OutlinedButton.icon(
                     onPressed: _pickCustomDate,
-                    icon: const Icon(Icons.calendar_month_rounded),
+                    icon: const Icon(AppIcons.calendar),
                     label: Text(_customDateLabel()),
                   ),
                   OutlinedButton.icon(
                     onPressed: _pickCustomTime,
-                    icon: const Icon(Icons.schedule_rounded),
+                    icon: const Icon(AppIcons.clock),
                     label: Text(_customTimeLabel()),
                   ),
                 ],
