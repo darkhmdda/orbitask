@@ -7,20 +7,25 @@ App de tareas en Flutter con Supabase. Funciona en Android, web (GitHub Pages), 
 - Todo en **español**: código nuevo, comentarios, commits, PRs y documentación.
 - Opinión sincera y sin adulación. Si algo es mala idea, se dice.
 - Los nombres que da el usuario se respetan **exactamente** (temas Emilia, Subaru, Asta, Luffy, Goku, Veldora…).
-- **Cada cambio va en su propia rama y su PR.** Nunca se hace commit directo en `main`.
+- **Cada cambio va en su propia rama y su PR.** Nunca se hace commit directo en `main`. Claude fusiona sus PR cuando el CI está en verde (ver «Cómo se trabaja»).
 - Antes de cada push: `flutter analyze && flutter test` sin errores.
 - No se escriben claves ni secretos en el código ni en la documentación. Las claves de Supabase llegan por `--dart-define` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`).
 - El keystore de Android **nunca** entra al repo. Vive en los secretos de GitHub (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
 - Cada cambio visible se anota en `CHANGELOG.md`, sección `[Sin publicar]`.
 
-## Cómo prueba el usuario
+## Cómo se trabaja (desde el 10 de diciembre de 2026)
 
-1. Fusiona el PR en `main`.
-2. Lanza manualmente el workflow **Release Orbitask Android** (`release_android.yml`) con una etiqueta `vX.Y-dev` y *prerelease*. El workflow crea un **borrador** de release con el APK firmado y su `.sha256`. `release_linux.yml` y `release_windows.yml` funcionan igual y añaden sus archivos al mismo borrador (ver `docs/BUILDS_Y_DISTRIBUCION.md`).
-3. Pega las notas, publica la pre-release y descarga el APK en su teléfono (Honor, Android).
-4. La web se despliega sola al fusionar en `main` (`deploy_web.yml`).
+El usuario prueba y confirma; Claude hace el resto:
 
-Al terminar un cambio, entrega también unas **notas de release** listas para pegar, en Markdown y en español, que empiecen por `> ⚠️ **Versión de prueba (pre-release).**`.
+1. Claude abre el PR con el cambio, su entrada en `CHANGELOG.md` y las notas de la versión de prueba en `release-notes/vX.Y-dev.md`.
+2. Con el CI en verde, **Claude fusiona el PR** (autorizado por el usuario). La web se despliega sola (`deploy_web.yml`).
+3. Claude lanza los workflows de release (`release_android.yml`, `release_linux.yml`, `release_windows.yml`) con la etiqueta `vX.Y-dev` y *prerelease*. Dejan un **borrador** con los archivos y **las notas ya puestas** desde `release-notes/`.
+4. El usuario abre el borrador, pulsa **Publish release**, instala y prueba (Honor con Android, Chromebook con Linux, laptop con Windows) y confirma.
+5. Para una **estable**, Claude la prepara igual (versión en `pubspec.yaml`, `[Sin publicar]` → `[X.Y.Z]`, `release-notes/vX.Y.Z.md`, builds sin *prerelease*), pero el usuario solo la publica después de haber confirmado la prueba.
+
+Esta sesión no puede crear, editar ni publicar releases (GitHub responde 403 a la sesión). Por eso las notas van en `release-notes/` y publicar es siempre el clic del usuario.
+
+Al terminar un cambio, además del archivo de notas, entrega el resumen en el chat. Las notas de prueba empiezan por `> ⚠️ **Versión de prueba (pre-release).**`.
 
 ## Arquitectura (lo que no hay que romper)
 
