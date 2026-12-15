@@ -247,8 +247,6 @@ Orbitask se publica con la licencia **[PolyForm Strict 1.0.0](LICENSE)**. El có
 - ✅ Puedes ver el código y usar Orbitask con fines personales y no comerciales.
 - ❌ No puedes modificarlo, redistribuirlo ni venderlo sin permiso del autor.
 
-Las versiones publicadas antes de este cambio (hasta la 1.2.0) se distribuyeron con licencia MIT y la conservan. Los componentes de terceros mantienen sus propias licencias. Para cualquier otro uso, abre un [issue](https://github.com/darkhmdda/orbitask/issues).
-
 <p align="center"><img src="docs/readme/divider-alt.svg" alt="" width="100%"></p>
 
 <p align="center">
