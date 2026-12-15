@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/darkhmdda/orbitask/releases/latest"><img src="https://img.shields.io/github/v/release/darkhmdda/orbitask?label=versi%C3%B3n&color=A88CFF&labelColor=1C1733" alt="Última versión"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-FF8F7A?labelColor=1C1733" alt="Licencia MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-PolyForm%20Strict-FF8F7A?labelColor=1C1733" alt="Licencia PolyForm Strict 1.0.0"></a>
   <img src="https://img.shields.io/badge/Flutter-Dart%203-46E0FF?logo=flutter&logoColor=white&labelColor=1C1733" alt="Hecho con Flutter">
 </p>
 
@@ -242,7 +242,12 @@ Usa siempre la clave **publicable**; nunca pongas una clave `service_role` dentr
 
 ## 📄 Licencia
 
-Orbitask se publica con licencia **MIT**. Consulta el archivo [LICENSE](LICENSE).
+Orbitask se publica con la licencia **[PolyForm Strict 1.0.0](LICENSE)**. El código es visible, pero **no es software libre**:
+
+- ✅ Puedes ver el código y usar Orbitask con fines personales y no comerciales.
+- ❌ No puedes modificarlo, redistribuirlo ni venderlo sin permiso del autor.
+
+Las versiones publicadas antes de este cambio (hasta la 1.2.0) se distribuyeron con licencia MIT y la conservan. Los componentes de terceros mantienen sus propias licencias. Para cualquier otro uso, abre un [issue](https://github.com/darkhmdda/orbitask/issues).
 
 <p align="center"><img src="docs/readme/divider-alt.svg" alt="" width="100%"></p>
 
