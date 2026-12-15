@@ -12,6 +12,7 @@ App de tareas en Flutter con Supabase. Funciona en Android, web (GitHub Pages), 
 - No se escriben claves ni secretos en el código ni en la documentación. Las claves de Supabase llegan por `--dart-define` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`).
 - El keystore de Android **nunca** entra al repo. Vive en los secretos de GitHub (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
 - Cada cambio visible se anota en `CHANGELOG.md`, sección `[Sin publicar]`.
+- El `README.md` **no** se actualiza en cada cambio. Se espera a que el usuario dé por terminada una tanda de cambios y entonces se actualiza de una vez (funciones, capturas, etc.). Las imágenes se regeneran con los scripts de `docs/readme/tools/`.
 
 ## Cómo se trabaja (desde el 10 de diciembre de 2026)
 
