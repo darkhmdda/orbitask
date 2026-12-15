@@ -4,6 +4,10 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ## [Sin publicar]
 
+### Cambiado
+
+- La licencia pasa de MIT a **PolyForm Strict 1.0.0**: el código se puede ver y usar sin fines comerciales, pero no modificar, redistribuir ni vender sin permiso. Las versiones publicadas antes de este cambio (hasta la 1.2.0) siguen bajo MIT. Los componentes de terceros conservan sus propias licencias.
+
 ### Corregido
 
 - Web: los recordatorios de tareas a más de unos 24 días saltaban nada más abrir Orbitask. El navegador no admite temporizadores tan largos (`setTimeout` se desborda pasados 2^31-1 ms y dispara al momento); ahora se programan en tramos de 20 días como máximo. Test nuevo en `test/web_timer_delay_test.dart`.
