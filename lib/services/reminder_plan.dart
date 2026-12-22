@@ -1,6 +1,18 @@
 import '../models/reminder.dart';
 import '../models/task.dart';
 
+/// Si una tarea puede avisar: no está completada ni en la papelera.
+bool taskAcceptsReminders(Task task) =>
+    !task.completed && task.trashedAt == null;
+
+/// Si hay que programar [reminder]: está activado y su tarea puede avisar.
+///
+/// Es la última barrera antes de programar un aviso, así que ningún camino
+/// (editar, restaurar, sincronizar…) puede dejar avisando a una tarea
+/// completada o en la papelera.
+bool shouldScheduleReminder(Task task, Reminder reminder) =>
+    reminder.enabled && taskAcceptsReminders(task);
+
 /// Qué recordatorios hay que cancelar y cuáles programar tras recargar datos.
 ///
 /// Compara el estado anterior con el nuevo y solo toca las tareas que
@@ -51,8 +63,7 @@ class ReminderPlan {
 
       toCancel.addAll(remindersBefore);
 
-      final active =
-          after != null && !after.completed && after.trashedAt == null;
+      final active = after != null && taskAcceptsReminders(after);
       if (active && remindersAfter.isNotEmpty) {
         toSchedule.add(
           ScheduledTaskReminders(task: after, reminders: remindersAfter),

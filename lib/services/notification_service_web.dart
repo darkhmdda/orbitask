@@ -5,6 +5,7 @@ import 'package:web/web.dart' as web;
 
 import '../models/reminder.dart';
 import '../models/task.dart';
+import 'reminder_plan.dart';
 import 'web_timer_delay.dart';
 
 class ReminderScheduleResult {
@@ -41,7 +42,7 @@ class NotificationService {
   }) async {
     await cancelReminder(reminder.id);
 
-    if (!reminder.enabled || task.completed) {
+    if (!shouldScheduleReminder(task, reminder)) {
       return const ReminderScheduleResult(
         scheduled: false,
         survivesAppExit: false,

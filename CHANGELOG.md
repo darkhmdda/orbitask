@@ -12,6 +12,8 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 - Web: los recordatorios de tareas a más de unos 24 días saltaban nada más abrir Orbitask. El navegador no admite temporizadores tan largos (`setTimeout` se desborda pasados 2^31-1 ms y dispara al momento); ahora se programan en tramos de 20 días como máximo. Test nuevo en `test/web_timer_delay_test.dart`.
 
+- Las tareas en la papelera ya no avisan de sus recordatorios. Al volver a la app (o tras gestionar las listas) se recargaban los datos sin revisar los avisos, así que si en ese momento llegaba una tarea enviada a la papelera desde otro dispositivo, su aviso seguía programado. Ahora esas recargas también cancelan los avisos de lo que pasó a la papelera, y el servicio de notificaciones se niega a programar nada de una tarea completada o en la papelera (`shouldScheduleReminder`, con tests en `test/reminder_plan_test.dart`).
+
 ## [1.2.0] - 2026-12-10
 
 Iconos nuevos en todas las plataformas. Probado en la versión de prueba v0.26-dev.
