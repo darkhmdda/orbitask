@@ -4,6 +4,10 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ## [Sin publicar]
 
+## [1.2.1] - 2026-12-22
+
+Corrige los avisos de tareas en la papelera y los recordatorios lejanos en la web. Cambia la licencia a PolyForm Strict 1.0.0. Probado en la versión de prueba v0.27-dev.
+
 ### Cambiado
 
 - La licencia pasa de MIT a **PolyForm Strict 1.0.0**: el código se puede ver y usar sin fines comerciales, pero no modificar, redistribuir ni vender sin permiso. Las versiones publicadas antes de este cambio (hasta la 1.2.0) siguen bajo MIT. Los componentes de terceros conservan sus propias licencias.
