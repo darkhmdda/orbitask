@@ -139,4 +139,25 @@ void main() {
 
     expect(plan.toSchedule.single.task.id, 't1');
   });
+
+  group('shouldScheduleReminder', () {
+    test('programa el aviso de una tarea activa', () {
+      expect(shouldScheduleReminder(_task('t1'), _reminder('r1', 't1')), isTrue);
+    });
+
+    test('no programa avisos de una tarea en la papelera', () {
+      final trashed = _task('t1', trashedAt: _at(5));
+      expect(shouldScheduleReminder(trashed, _reminder('r1', 't1')), isFalse);
+    });
+
+    test('no programa avisos de una tarea completada', () {
+      final done = _task('t1', completed: true);
+      expect(shouldScheduleReminder(done, _reminder('r1', 't1')), isFalse);
+    });
+
+    test('no programa un recordatorio desactivado', () {
+      final off = _reminder('r1', 't1').copyWith(enabled: false);
+      expect(shouldScheduleReminder(_task('t1'), off), isFalse);
+    });
+  });
 }

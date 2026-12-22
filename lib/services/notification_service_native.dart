@@ -8,6 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../models/reminder.dart';
 import '../models/task.dart';
+import 'reminder_plan.dart';
 
 class ReminderScheduleResult {
   const ReminderScheduleResult({
@@ -94,7 +95,7 @@ class NotificationService {
   }) async {
     await cancelReminder(reminder.id);
 
-    if (!reminder.enabled || task.completed) {
+    if (!shouldScheduleReminder(task, reminder)) {
       return const ReminderScheduleResult(
         scheduled: false,
         survivesAppExit: false,

@@ -146,7 +146,10 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      unawaited(_loadData());
+      // Con el diff de recordatorios: si la recarga se hiciera sin él, un
+      // cambio que llegó en segundo plano (una tarea enviada a la papelera en
+      // otro dispositivo) quedaría en pantalla sin cancelar sus avisos.
+      unawaited(_reloadAndUpdateReminders());
       _scheduleCloudSync(immediate: true);
     }
   }
@@ -1328,7 +1331,7 @@ class _HomeScreenState extends State<HomeScreen>
 
     if (!mounted) return;
     setState(() => _loading = true);
-    await _loadData();
+    await _reloadAndUpdateReminders();
     _scheduleCloudSync();
   }
 
