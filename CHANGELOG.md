@@ -4,6 +4,18 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ## [Sin publicar]
 
+### Añadido
+
+- «Acerca de» avisa cuando hay una versión nueva: «Hay una nueva versión disponible: v1.2.2». Consulta las releases publicadas en GitHub (sin cuenta) al abrir la pestaña. Con una estable solo avisa de estables más nuevas; con una de prueba, de cualquier release publicada después de la suya. La web no avisa porque se actualiza sola. Sin conexión, la pestaña se ve igual que antes.
+
+### Cambiado
+
+- El botón de descarga de «Acerca de» lleva directamente a la página de la última release (o a la de la actualización, si hay una) en lugar de a la lista de versiones. Sin conexión, abre la última estable.
+
+### Interno
+
+- Lógica en `lib/core/app_update.dart` (tests en `test/app_update_test.dart`) y consulta en `lib/services/update_checker.dart`. Nueva dependencia directa `http`, que ya venía con Supabase.
+
 ## [1.2.1] - 2026-12-22
 
 Corrige los avisos de tareas en la papelera y los recordatorios lejanos en la web. Cambia la licencia a PolyForm Strict 1.0.0. Probado en la versión de prueba v0.27-dev.

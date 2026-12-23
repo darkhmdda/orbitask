@@ -164,7 +164,10 @@ void main() {
       expect(version.isPrerelease, isTrue);
       expect(version.label, 'v0.19-dev');
       expect(version.detail, 'Basada en 1.0.1+13');
-      expect(version.downloadUri.toString(), orbitaskReleasesUrl);
+      expect(
+        version.downloadUri.toString(),
+        '$orbitaskReleasesUrl/latest',
+      );
     });
 
     test('sin etiqueta se muestra la versión y se enlaza la última estable',

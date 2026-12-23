@@ -41,11 +41,8 @@ class OrbitaskVersion {
     return tag.isNotEmpty ? 'Basada en $base' : 'Compilación $buildNumber';
   }
 
-  /// Página de descarga.
-  ///
-  /// `releases/latest` lleva a la última estable y se salta las versiones de
-  /// prueba, así que quien tiene una de prueba va a la lista completa.
-  Uri get downloadUri => Uri.parse(
-        isPrerelease ? orbitaskReleasesUrl : '$orbitaskReleasesUrl/latest',
-      );
+  /// Página de descarga si no se pudo consultar GitHub: la última release
+  /// estable (`releases/latest`). Con conexión, «Acerca de» enlaza la release
+  /// exacta que toca (ver `core/app_update.dart`).
+  Uri get downloadUri => Uri.parse('$orbitaskReleasesUrl/latest');
 }

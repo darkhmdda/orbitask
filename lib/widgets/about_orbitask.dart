@@ -5,8 +5,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app_icons.dart';
+import '../core/app_update.dart';
 import '../core/app_version.dart';
 import '../core/changelog.dart';
+import '../services/update_checker.dart';
 import 'orbitask_brand.dart';
 
 /// Pestaña «Acerca de» de Ajustes: versión, notas y descarga.
@@ -29,6 +31,9 @@ class _AboutData {
 class _AboutOrbitaskState extends State<AboutOrbitask> {
   late final Future<_AboutData> _data = _load();
 
+  /// Resultado de consultar GitHub; `null` mientras se consulta o si falló.
+  UpdateStatus? _update;
+
   Future<_AboutData> _load() async {
     var version = '?';
     var buildNumber = '';
@@ -47,15 +52,22 @@ class _AboutOrbitaskState extends State<AboutOrbitask> {
       // Sin notas se sigue mostrando la versión y la descarga.
     }
 
-    return _AboutData(
-      OrbitaskVersion(
-        version: version,
-        buildNumber: buildNumber,
-        tag: orbitaskReleaseTag,
-        isWeb: kIsWeb,
-      ),
-      sections,
+    final installed = OrbitaskVersion(
+      version: version,
+      buildNumber: buildNumber,
+      tag: orbitaskReleaseTag,
+      isWeb: kIsWeb,
     );
+    _checkForUpdate(installed);
+    return _AboutData(installed, sections);
+  }
+
+  /// Consulta en segundo plano: la pestaña se muestra ya y el aviso aparece
+  /// cuando llega la respuesta.
+  Future<void> _checkForUpdate(OrbitaskVersion installed) async {
+    final status = await UpdateChecker().check(installed);
+    if (!mounted || status == null) return;
+    setState(() => _update = status);
   }
 
   Future<void> _openDownload(Uri uri) async {
@@ -112,8 +124,11 @@ class _AboutOrbitaskState extends State<AboutOrbitask> {
           const SizedBox(height: 16),
           _VersionCard(
             version: version,
+            update: _update?.update,
             compact: widget.compact,
-            onDownload: () => _openDownload(version.downloadUri),
+            onDownload: () => _openDownload(
+              _update?.latest?.url ?? version.downloadUri,
+            ),
           ),
           const SizedBox(height: 20),
           if (current != null) ...[
@@ -168,11 +183,15 @@ class _AboutOrbitaskState extends State<AboutOrbitask> {
 class _VersionCard extends StatelessWidget {
   const _VersionCard({
     required this.version,
+    required this.update,
     required this.compact,
     required this.onDownload,
   });
 
   final OrbitaskVersion version;
+
+  /// Release más nueva que la instalada, si la hay.
+  final PublishedRelease? update;
   final bool compact;
   final VoidCallback onDownload;
 
@@ -209,6 +228,10 @@ class _VersionCard extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text('${version.detail} · ${_platformName()}', style: muted),
+        if (update != null) ...[
+          const SizedBox(height: 12),
+          _UpdateNotice(update: update!),
+        ],
         if (version.isWeb) ...[
           const SizedBox(height: 8),
           Text(
@@ -225,9 +248,9 @@ class _VersionCard extends StatelessWidget {
       label: Text(
         version.isWeb
             ? 'Descargar la app'
-            : version.isPrerelease
-                ? 'Ver versiones'
-                : 'Descargar la última versión',
+            : update != null
+                ? 'Descargar ${update!.tag}'
+                : 'Ver la última versión',
       ),
     );
 
@@ -265,6 +288,52 @@ class _VersionCard extends StatelessWidget {
       TargetPlatform.iOS => 'iOS',
       TargetPlatform.fuchsia => 'Fuchsia',
     };
+  }
+}
+
+/// Aviso de que hay una versión más nueva que la instalada.
+class _UpdateNotice extends StatelessWidget {
+  const _UpdateNotice({required this.update});
+
+  final PublishedRelease update;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(AppIcons.download, color: scheme.onPrimaryContainer),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(
+                    text: 'Hay una nueva versión disponible: ',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  TextSpan(
+                    text: update.prerelease
+                        ? '${update.tag} (de prueba).'
+                        : '${update.tag}.',
+                  ),
+                ],
+              ),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onPrimaryContainer,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
