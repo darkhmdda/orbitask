@@ -99,7 +99,7 @@
 **Recordatorios**
 
 - Varios recordatorios por tarea, relativos a la fecha límite o con fecha y hora personalizadas.
-- En Android, las notificaciones llegan aunque la app esté cerrada.
+- En Android, Windows y Linux, las notificaciones llegan aunque la app esté cerrada.
 - En la web avisan mientras Orbitask esté abierto en una pestaña.
 
 **Cuenta y sincronización**
@@ -114,7 +114,7 @@
 - 14 temas de color, claros y oscuros.
 - Interfaz adaptable a escritorio, móvil y navegador.
 - Widgets de Android: Todas las tareas, Próximas entregas y Calendario, con los colores del tema activo.
-- Pestaña «Acerca de» en Ajustes con la versión instalada, sus notas y el enlace de descarga.
+- Pestaña «Acerca de» en Ajustes con la versión instalada, sus notas y un enlace directo a la última release. Avisa cuando hay una versión nueva.
 
 **Atajos de teclado**
 
@@ -134,7 +134,7 @@ En la web se usa `Alt` para no chocar con los atajos del navegador.
 
 ## 📦 Instalación
 
-Las versiones oficiales están en **[GitHub Releases](https://github.com/darkhmdda/orbitask/releases/latest)**. La web se actualiza sola con cada cambio.
+Las versiones oficiales están en **[GitHub Releases](https://github.com/darkhmdda/orbitask/releases/latest)**. La web se actualiza sola con cada cambio. En las apps, **Ajustes → Acerca de** avisa cuando hay una versión nueva y lleva directo a su descarga.
 
 <table>
   <tr>
