@@ -4,6 +4,10 @@ Todos los cambios importantes de Orbitask se documentan en este archivo.
 
 ## [Sin publicar]
 
+## [1.3.0] - 2026-12-23
+
+Aviso de versión nueva en «Acerca de» y enlace directo a la última release. Probado en la versión de prueba v0.28-dev.
+
 ### Añadido
 
 - «Acerca de» avisa cuando hay una versión nueva: «Hay una nueva versión disponible: v1.2.2». Consulta las releases publicadas en GitHub (sin cuenta) al abrir la pestaña. Con una estable solo avisa de estables más nuevas; con una de prueba, de cualquier release publicada después de la suya. La web no avisa porque se actualiza sola. Sin conexión, la pestaña se ve igual que antes.
