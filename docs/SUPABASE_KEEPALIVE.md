@@ -15,7 +15,7 @@ This scheduled GitHub Actions workflow calls a protected Supabase Edge Function 
    - Name: `ORBITASK_KEEPALIVE_TOKEN`
    - Value: the exact same token
 4. Deploy the function from the repository:
-   `supabase functions deploy orbitask-keepalive --project-ref sscfamlzjxyusvybajrt`
+   `supabase functions deploy orbitask-keepalive --no-verify-jwt --project-ref sscfamlzjxyusvybajrt`
 5. In GitHub, open **Actions → Orbitask Supabase Keep-Alive → Run workflow** and run it manually once.
 6. Confirm the workflow succeeds and the function returns HTTP 200.
 
