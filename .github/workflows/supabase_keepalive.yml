@@ -1,0 +1,36 @@
+name: Orbitask Supabase Keep-Alive
+
+on:
+  schedule:
+    # Twice daily. GitHub Actions uses UTC and may delay scheduled runs.
+    - cron: "17 6,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orbitask-supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    name: Check Supabase database
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Call protected keep-alive function
+        env:
+          KEEPALIVE_TOKEN: ${{ secrets.ORBITASK_KEEPALIVE_TOKEN }}
+        run: |
+          if [ -z "$KEEPALIVE_TOKEN" ]; then
+            echo "::error::Missing repository secret ORBITASK_KEEPALIVE_TOKEN"
+            exit 1
+          fi
+
+          curl --fail --silent --show-error --max-time 30 \
+            --request POST \
+            --header "x-orbitask-keepalive-token: $KEEPALIVE_TOKEN" \
+            --header "content-type: application/json" \
+            --data '{}' \
+            "https://sscfamlzjxyusvybajrt.supabase.co/functions/v1/orbitask-keepalive"
