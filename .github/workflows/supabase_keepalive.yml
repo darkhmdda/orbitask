@@ -2,7 +2,7 @@ name: Orbitask Supabase Keep-Alive
 
 on:
   schedule:
-    # Twice daily. GitHub Actions uses UTC and may delay scheduled runs.
+    # Three times daily. GitHub Actions uses UTC and may delay scheduled runs.
     - cron: "17 2,10,18 * * *"
   workflow_dispatch:
 
