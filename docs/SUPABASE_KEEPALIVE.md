@@ -1,6 +1,6 @@
 # Orbitask Supabase Keep-Alive
 
-This scheduled GitHub Actions workflow calls a protected Supabase Edge Function twice per day. The function runs a minimal read against the existing `public.tasks` table and returns no user data.
+This scheduled GitHub Actions workflow calls a protected Supabase Edge Function three times per day. The function runs a minimal read against the existing `public.tasks` table and returns no user data.
 
 > This is an activity check, not a contractual guarantee against Supabase Free project pausing. Supabase decides whether activity is sufficient, and scheduled GitHub Actions runs can be delayed. Check the project dashboard and warning emails.
 
@@ -23,6 +23,6 @@ Keep the token private. Do not commit it, paste it into issues, or include it in
 
 ## Schedule
 
-The workflow runs at 06:17 and 18:17 UTC daily (12:17 a.m. and 12:17 p.m. Central Mexico time during UTC−6). GitHub may delay scheduled runs, especially during high load.
+The workflow runs at 02:17, 10:17, and 18:17 UTC daily (8:17 p.m., 4:17 a.m., and 12:17 p.m. Central Mexico time during UTC−6). GitHub may delay scheduled runs, especially during high load.
 
 If the function returns 401, verify the same token is configured in both Supabase and GitHub. If it returns 503, inspect the Edge Function logs and database status.
